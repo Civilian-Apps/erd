@@ -89,7 +89,7 @@
     ],
     "rulesSha256": "a3f632ff6961a367c7f5c3ef210647e7cf3172430b376a361b0ac036e64f314a",
     "apiDocs": {
-      "metadataSha256": "2eb1a204c94ddf5e32a284e9374dcb10b078309f4949543bd5756cf4f154d5b1",
+      "metadataSha256": "f5899a27ba767059e9b249ffb89007a0a4bdde2d698afb78b22cddd8078c65d7",
       "openapiSha256": "46cf1d8e1b26323ae7d082069201c582135355078b08ce6d0c988ae6c510ee4f",
       "operations": 55,
       "serviceCatalog": {
@@ -174,7 +174,7 @@
       }
     },
     "apiMap": {
-      "graphSha256": "0a3ecc4ab11f931c0167cf7e1e0e6e61c29ce1d424c6a3c08f1bc96ca0e39bcb",
+      "graphSha256": "334e0ca1f052cb8de840d58ecbb12b2c9fdd7a0eb16b45b7e270911b2a2a06d5",
       "snapshot": "drizzle/meta/0015_snapshot.json",
       "snapshotSha256": "c856942706da474c54982dfd5f8b6d27e27c8373a41b9796f052813f4d289ba1",
       "openapiSha256": "46cf1d8e1b26323ae7d082069201c582135355078b08ce6d0c988ae6c510ee4f",
@@ -183,9 +183,9 @@
       "findings": 1
     },
     "architecture": {
-      "architectureSha256": "ec2d33e04b24a5d448976d58dfff9f01d58ca55dcbb2658a4930ebb2cd710edd",
+      "architectureSha256": "14fba846159462b1c705063599fe169edcc1c2a429cac083dc429e726dae9b3c",
       "catalogSha256": "cc451e77dcb9d81ced0e5e88b90269330fe67f95862d79b6b1c501d81a45ffc8",
-      "apiMapSha256": "0a3ecc4ab11f931c0167cf7e1e0e6e61c29ce1d424c6a3c08f1bc96ca0e39bcb",
+      "apiMapSha256": "334e0ca1f052cb8de840d58ecbb12b2c9fdd7a0eb16b45b7e270911b2a2a06d5",
       "nodes": 229,
       "connections": 393,
       "openEnds": 27
