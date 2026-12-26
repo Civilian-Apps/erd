@@ -1,4 +1,4 @@
-/** Retained scaffold contracts, separate from the 23 product tools. */
+/** Retained scaffold contracts, separate from the 22 product tools. */
 import { z } from 'zod'
 import { createExampleInput, exampleWidgetPayloadSchema, exampleRow } from './contract.js'
 import { EXAMPLE_WIDGET_URI } from '../../contracts/widgets.js'

@@ -40,7 +40,7 @@ export const createResult = defineService(
 export const listResults = defineService(inputs.listResultsInput, pageSchema(resultSchema), {
   access: 'retained-read',
   effect: 'read',
-  tables: { results: 'read', cycles: 'read', result_logs: 'read', habit_logs: 'read' },
+  tables: { results: 'read', cycles: 'read' },
   retry: 'Safe to retry with the same resolved filters and cursor.',
   source: 'packages/core/src/features/results/service.contract.ts#listResults',
   requirement: 'docs/feature-specs/F4-results.md',
@@ -107,8 +107,7 @@ export const deleteResult = defineService(inputs.deleteResultInput, deleteResult
   access: 'entitled-write',
   effect: 'delete',
   tables: { results: 'delete' },
-  retry:
-    'Recompute impact in the delete transaction and refuse when it differs from the impact token. Inspect state after an uncertain outcome.',
+  retry: 'Inspect state after uncertain outcomes; never infer rollback from a response failure.',
   source: 'packages/core/src/features/results/service.contract.ts#deleteResult',
   requirement: 'docs/feature-specs/F4-results.md',
   errors: [
@@ -286,9 +285,10 @@ export const previewResultDeletion = defineService(
   resultDeletionPreviewSchema,
   {
     access: 'entitled-write',
-    effect: 'read',
+    effect: 'write',
     tables: { results: 'read', result_logs: 'read', habit_logs: 'read' },
-    retry: 'Read-only and safe to retry. Fails closed when complete impact cannot be established.',
+    retry:
+      'Preview does not authorize deletion. Commit rechecks actor, target, impact, expiry and application approval; incomplete impact fails closed.',
     source: 'packages/core/src/features/results/service.contract.ts#previewResultDeletion',
     requirement: 'docs/feature-specs/F4-results.md',
     errors: [

@@ -1,13 +1,11 @@
 /** Feature-owned input schemas shared by permitted transports. */
 import { z } from 'zod'
 import {
-  continuationsSchema,
   dateSchema,
   emptyInputSchema,
-  idempotencyKeySchema,
   idInputSchema,
   idSchema,
-  impactTokenSchema,
+  idempotencyKeySchema,
   pageInputSchema,
 } from '../../shared/schemas.js'
 
@@ -63,8 +61,6 @@ export const getCycleInput = idInputSchema
 
 export const getActiveCycleInput = emptyInputSchema
 
-export const getDashboardInput = z.strictObject({ continuations: continuationsSchema.optional() })
-
 export const listCyclesInput = pageInputSchema
 
 export const cycleReadInput = z.discriminatedUnion('operation', [
@@ -85,7 +81,9 @@ export const cycleLifecycleInput = z.discriminatedUnion('operation', [
 export const previewCycleDeletionInput = idInputSchema
 
 export const deleteCycleInput = idInputSchema.extend({
-  impact_token: impactTokenSchema,
+  preview_id: idSchema.describe(
+    'Server-issued impact preview ID. This is not approval: the service checks genuine user approval recorded by the trusted host/application.',
+  ),
 })
 
 export const cycleDeleteInput = z.discriminatedUnion('operation', [

@@ -6,7 +6,7 @@ import { readWindowSchema } from '../../shared/mcp/schemas.js'
 
 export const loadBriefingInput = z.object({ force_new: z.boolean().optional() }).strict()
 
-export const summarizeSessionInput = z
+export const closeSessionInput = z
   .object({
     session_id: idSchema,
     type: sessionTypeSchema,

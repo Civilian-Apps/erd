@@ -2,10 +2,9 @@
 import { z } from 'zod'
 import {
   dateSchema,
-  idempotencyKeySchema,
   idInputSchema,
   idSchema,
-  impactTokenSchema,
+  idempotencyKeySchema,
   pageInputSchema,
 } from '../../shared/schemas.js'
 import { objectiveStatusSchema } from './records.js'
@@ -42,7 +41,9 @@ export const updateObjectiveInput = idInputSchema.extend({
 export const previewObjectiveDeletionInput = idInputSchema
 
 export const deleteObjectiveInput = idInputSchema.extend({
-  impact_token: impactTokenSchema,
+  preview_id: idSchema.describe(
+    'Server impact preview ID; trusted application approval must already exist.',
+  ),
 })
 
 export const getObjectiveInput = idInputSchema

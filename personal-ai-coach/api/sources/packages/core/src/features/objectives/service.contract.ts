@@ -19,8 +19,6 @@ export const createObjective = defineService(
       results: 'read',
       actions: 'read',
       idempotency_keys: 'write',
-      result_logs: 'read',
-      habit_logs: 'read',
     },
     retry:
       'API requires client-key replay; unkeyed MCP calls must inspect state after an uncertain outcome.',
@@ -44,7 +42,7 @@ export const listObjectives = defineService(
   {
     access: 'retained-read',
     effect: 'read',
-    tables: { objectives: 'read', results: 'read', result_logs: 'read', habit_logs: 'read' },
+    tables: { objectives: 'read' },
     retry: 'Safe to retry with the same resolved filters and cursor.',
     source: 'packages/core/src/features/objectives/service.contract.ts#listObjectives',
     requirement: 'docs/feature-specs/F3-objectives.md',
@@ -63,14 +61,7 @@ export const listObjectives = defineService(
 export const getObjective = defineService(inputs.getObjectiveInput, objectiveDetailSchema, {
   access: 'retained-read',
   effect: 'read',
-  tables: {
-    objectives: 'read',
-    cycles: 'read',
-    results: 'read',
-    actions: 'read',
-    result_logs: 'read',
-    habit_logs: 'read',
-  },
+  tables: { objectives: 'read', cycles: 'read', results: 'read', actions: 'read' },
   retry: 'Safe to retry with the same resolved filters and cursor.',
   source: 'packages/core/src/features/objectives/service.contract.ts#getObjective',
   requirement: 'docs/feature-specs/F3-objectives.md',
@@ -91,14 +82,7 @@ export const updateObjective = defineService(
   {
     access: 'entitled-write',
     effect: 'write',
-    tables: {
-      objectives: 'write',
-      cycles: 'read',
-      results: 'read',
-      actions: 'read',
-      result_logs: 'read',
-      habit_logs: 'read',
-    },
+    tables: { objectives: 'write', cycles: 'read', results: 'read', actions: 'read' },
     retry: 'Inspect state after uncertain outcomes; never infer rollback from a response failure.',
     source: 'packages/core/src/features/objectives/service.contract.ts#updateObjective',
     requirement: 'docs/feature-specs/F3-objectives.md',
@@ -118,8 +102,7 @@ export const deleteObjective = defineService(inputs.deleteObjectiveInput, delete
   access: 'entitled-write',
   effect: 'delete',
   tables: { objectives: 'delete' },
-  retry:
-    'Recompute impact in the delete transaction and refuse when it differs from the impact token. Inspect state after an uncertain outcome.',
+  retry: 'Inspect state after uncertain outcomes; never infer rollback from a response failure.',
   source: 'packages/core/src/features/objectives/service.contract.ts#deleteObjective',
   requirement: 'docs/feature-specs/F3-objectives.md',
   errors: [
@@ -138,7 +121,7 @@ export const previewObjectiveDeletion = defineService(
   objectiveDeletionPreviewSchema,
   {
     access: 'entitled-write',
-    effect: 'read',
+    effect: 'write',
     tables: {
       objectives: 'read',
       results: 'read',
@@ -147,7 +130,8 @@ export const previewObjectiveDeletion = defineService(
       actions: 'read',
       action_logs: 'read',
     },
-    retry: 'Read-only and safe to retry. Fails closed when complete impact cannot be established.',
+    retry:
+      'Preview does not authorize deletion. Commit rechecks actor, target, impact, expiry and application approval; incomplete impact fails closed.',
     source: 'packages/core/src/features/objectives/service.contract.ts#previewObjectiveDeletion',
     requirement: 'docs/feature-specs/F3-objectives.md',
     errors: [

@@ -1,12 +1,11 @@
 import { z } from 'zod'
 import { cycleSchema } from './records.js'
 import {
+  idSchema,
+  timestampSchema,
   changedSchema,
   deleteResultSchema,
-  idSchema,
-  impactTokenSchema,
   pageSchema,
-  timestampSchema,
 } from '../../shared/schemas.js'
 
 export const cycleLineSchema = z
@@ -40,7 +39,8 @@ export const cycleMutationToolSchema = z.strictObject({
 
 export const cycleDeletionPreviewSchema = z.strictObject({
   operation: z.literal('preview'),
-  impact_token: impactTokenSchema,
+  preview_id: idSchema,
+  expires_at: timestampSchema,
   cycle: cycleSchema.pick({ id: true, start_at: true, end_at: true, status: true }),
   deleted: z.strictObject({
     cycles: z.literal(1),
@@ -53,6 +53,7 @@ export const cycleDeletionPreviewSchema = z.strictObject({
   }),
   retained: z.tuple([z.literal('notes'), z.literal('sessions')]),
   active_remaining: z.boolean(),
+  approval: z.strictObject({ status: z.literal('required'), url: z.url() }),
 })
 
 export const deleteCycleResultSchema = deleteResultSchema.extend({ active_remaining: z.boolean() })

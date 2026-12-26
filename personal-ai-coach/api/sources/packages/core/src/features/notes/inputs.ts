@@ -1,8 +1,7 @@
 import {
-  idempotencyKeySchema,
-  idInputSchema,
   idSchema,
-  impactTokenSchema,
+  idInputSchema,
+  idempotencyKeySchema,
   pageInputSchema,
 } from '../../shared/schemas.js'
 import { z } from 'zod'
@@ -17,7 +16,9 @@ export const updateNoteInput = idInputSchema.extend({ text: addNoteInput.shape.t
 export const previewNoteDeletionInput = idInputSchema
 
 export const deleteNoteInput = idInputSchema.extend({
-  impact_token: impactTokenSchema,
+  preview_id: idSchema.describe(
+    'Server impact preview ID; trusted application approval must already exist.',
+  ),
 })
 
 export const getNoteInput = idInputSchema

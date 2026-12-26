@@ -24,7 +24,7 @@ export const actionsContract = {
       .route({
         summary: 'Preview action deletion impact',
         description:
-          'Return the complete deletion impact and an impact token. Read-only; fails closed when complete impact cannot be established.',
+          'Return complete server impact and a trusted application approval URL. Missing impact or approval blocks deletion; preview possession is not consent.',
       })
       .meta({
         access: 'entitled-write',
@@ -99,7 +99,7 @@ export const actionsContract = {
       .route({
         summary: 'Delete action',
         description:
-          'Permanently delete an owned action after the person confirms the previewed impact. The impact is recomputed in the transaction; a changed impact is refused.',
+          'Permanently delete an owned action. Requires an actor/target/impact/expiry-bound server preview and genuine application approval, checked and consumed atomically with deletion. Fail closed on incomplete or changed impact.',
       })
       .meta({
         access: 'entitled-write',

@@ -3,10 +3,9 @@ import { z } from 'zod'
 import { actionStatusSchema } from './records.js'
 import {
   dateSchema,
-  idempotencyKeySchema,
   idInputSchema,
   idSchema,
-  impactTokenSchema,
+  idempotencyKeySchema,
   pageInputSchema,
 } from '../../shared/schemas.js'
 import { deletionInputSchema, readWindowSchema } from '../../shared/mcp/schemas.js'
@@ -41,7 +40,9 @@ export const reorderActionInput = idInputSchema.extend({ sort_order: z.number().
 export const previewActionDeletionInput = idInputSchema
 
 export const deleteActionInput = idInputSchema.extend({
-  impact_token: impactTokenSchema,
+  preview_id: idSchema.describe(
+    'Server impact preview ID; trusted application approval must already exist.',
+  ),
 })
 
 export const getActionInput = idInputSchema

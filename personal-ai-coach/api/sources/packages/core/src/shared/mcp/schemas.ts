@@ -1,13 +1,6 @@
 /** Client-safe MCP wire schemas. Keep feature and tool-definition dependencies out of this module. */
 import { z, type ZodType } from 'zod'
-import {
-  dateSchema,
-  timestampSchema,
-  idSchema,
-  impactTokenSchema,
-  pageInputSchema,
-  pageSchema,
-} from '../schemas.js'
+import { dateSchema, timestampSchema, idSchema, pageInputSchema, pageSchema } from '../schemas.js'
 
 /** Dates resolve in the profile timezone; timestamps identify instants. Mixed bounds resolve server-side. */
 const windowBound = z.union([dateSchema, timestampSchema])
@@ -93,11 +86,13 @@ export const deletionInputSchema = z.discriminatedUnion('operation', [
   z.strictObject({
     operation: z.literal('commit'),
     id: idSchema,
-    impact_token: impactTokenSchema,
+    preview_id: idSchema.describe(
+      'Server preview ID for this target. Not consent: genuine approval must already be recorded by the trusted application.',
+    ),
   }),
 ])
 
-/** Impact must be complete and is recomputed at commit; no unknown/missing count is allowed. */
+/** Impact must be complete, actor-bound and revalidated at commit; no unknown/missing count is allowed. */
 export function deletionOutputSchema<T extends z.ZodType, C extends z.ZodRawShape>(
   target: T,
   counts: C,
@@ -105,9 +100,11 @@ export function deletionOutputSchema<T extends z.ZodType, C extends z.ZodRawShap
   return z.discriminatedUnion('operation', [
     z.strictObject({
       operation: z.literal('preview'),
-      impact_token: impactTokenSchema,
+      preview_id: idSchema,
+      expires_at: timestampSchema,
       target,
       deleted: z.strictObject(counts),
+      approval: z.strictObject({ status: z.literal('required'), url: z.url() }),
     }),
     z.strictObject({ operation: z.literal('commit'), id: idSchema }),
   ])

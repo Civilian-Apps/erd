@@ -69,9 +69,6 @@ export const application = defineApplication({
       update: cycles.updateCycle,
       delete: cycles.deleteCycle,
     },
-    dashboard: {
-      get: cycles.getDashboard,
-    },
     // Objectives.
     objectives: {
       preview_deletion: objectives.previewObjectiveDeletion,
@@ -132,7 +129,7 @@ export const application = defineApplication({
       start: sessions.loadBriefing,
       list: sessions.listSessions,
       get: sessions.getSession,
-      summarize: sessions.summarizeSession,
+      close: sessions.closeSession,
     },
     record: {
       query: recordQuery.queryRecord,
@@ -272,8 +269,8 @@ export function validateApplication(definition: ApplicationDefinition): void {
         throw new Error(`Unknown widget tool operation: ${id} → ${source.tool}`)
       if (!source.when.trim()) throw new Error(`Missing widget source condition: ${id}`)
     }
-    if (widget.kind === 'product' && !operationsByTool.get('widget_data')?.includes(id))
-      throw new Error(`Missing widget_data operation: ${id}`)
+    if (widget.binding === 'planned' && !widget.gap?.trim())
+      throw new Error(`Missing widget binding gap: ${id}`)
     if (widget.readiness === 'contract-only' && widget.binding === 'bound')
       throw new Error(`Unimplemented widget claims a bound renderer: ${id}`)
   }
