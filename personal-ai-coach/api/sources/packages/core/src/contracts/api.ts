@@ -3,12 +3,11 @@
  * application.ts, the oRPC runtime and OpenAPI generation all consume this inventory.
  */
 import { actionsContract, actionLogsContract } from '../features/actions/api.contract.js'
-import { cyclesContract } from '../features/cycles/api.contract.js'
+import { cyclesContract, dashboardContract } from '../features/cycles/api.contract.js'
 import { exampleContract } from '../features/example/api.contract.js'
 import { userContract, billingContract } from '../features/identity-billing/api.contract.js'
 import { notesContract } from '../features/notes/api.contract.js'
 import { objectivesContract } from '../features/objectives/api.contract.js'
-import { recordQueryContract } from '../features/record-query/api.contract.js'
 import {
   resultsContract,
   resultLogsContract,
@@ -20,6 +19,7 @@ export const apiContract = {
   example: exampleContract,
   user: userContract,
   billing: billingContract,
+  dashboard: dashboardContract,
   cycles: cyclesContract,
   objectives: objectivesContract,
   results: resultsContract,
@@ -29,7 +29,6 @@ export const apiContract = {
   action_logs: actionLogsContract,
   notes: notesContract,
   sessions: sessionsContract,
-  record: recordQueryContract,
 }
 
 export type ApiContract = typeof apiContract

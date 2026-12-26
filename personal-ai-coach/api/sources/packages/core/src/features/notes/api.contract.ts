@@ -19,7 +19,7 @@ export const notesContract = {
       .route({
         summary: 'Preview note deletion impact',
         description:
-          'Return complete server impact and a trusted application approval URL. Missing impact or approval blocks deletion; preview possession is not consent.',
+          'Return the complete deletion impact and an impact token. Read-only; fails closed when complete impact cannot be established.',
       })
       .meta({
         access: 'entitled-write',
@@ -79,7 +79,7 @@ export const notesContract = {
       .route({
         summary: 'Delete note',
         description:
-          'Permanently delete an owned note. Requires an actor/target/impact/expiry-bound server preview and genuine application approval, checked and consumed atomically with deletion. Fail closed on incomplete or changed impact.',
+          'Permanently delete an owned note after the person confirms the previewed impact. The impact is recomputed in the transaction; a changed impact is refused.',
       })
       .meta({
         access: 'entitled-write',

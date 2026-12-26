@@ -1,0 +1,1774 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Cyborg",
+    "description": "Response schemas cover the implemented health operations only. Other bodies and how a caller proves who they are remain undeclared; this is not yet a complete client contract. Whoever relies on a sensitive privilege must have signed in within the last 24 hours, unless the operation says otherwise.",
+    "version": "1"
+  },
+  "paths": {
+    "/api/v1/users": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Lists the people of the organisation with their roles.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "users.list"
+      }
+    },
+    "/api/v1/users/invitations": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Lists the invitations that are still open.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "users.list_invitations"
+      }
+    },
+    "/api/v1/users/invite": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Invites somebody by email with a role, or sends an open invitation once more.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Manage people and teams” (`people.manage`).",
+        "operationId": "users.invite"
+      }
+    },
+    "/api/v1/users/cancel_invitation": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Withdraws an invitation that is still open.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Manage people and teams” (`people.manage`).",
+        "operationId": "users.cancel_invitation"
+      }
+    },
+    "/api/v1/users/{id}/set_role": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Gives a person another role; the last owner keeps theirs.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Manage people and teams” (`people.manage`).",
+        "operationId": "users.set_role",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/users/{id}/remove": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Removes a person, who comes back only by a new invitation or the staff directory.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Manage people and teams” (`people.manage`).",
+        "operationId": "users.remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/users/export_data": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Prepares a download of the caller's own data.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs, after a recent sign-in.",
+        "operationId": "users.export_data"
+      }
+    },
+    "/api/auth/delete-user": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Mails the caller a link that deletes their account; an only owner is refused.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs, after a recent sign-in.",
+        "operationId": "users.erase_personal_data"
+      }
+    },
+    "/api/v1/roles": {
+      "get": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Lists the app's roles and the organisation's own, with their privileges.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "roles.list"
+      },
+      "post": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Makes a role from privileges the caller has.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Make roles” (`roles.manage`).",
+        "operationId": "roles.create"
+      }
+    },
+    "/api/v1/roles/{id}": {
+      "delete": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Deletes a role that nobody holds or is invited to.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Make roles” (`roles.manage`).",
+        "operationId": "roles.delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Changes the privileges of a role for everybody who holds it.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Make roles” (`roles.manage`).",
+        "operationId": "roles.update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/roles/{id}/rename": {
+      "post": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Renames a role; whoever holds it or is invited to it keeps it.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Make roles” (`roles.manage`).",
+        "operationId": "roles.rename",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/roles/{id}/set_tool": {
+      "post": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Gives a tool to every agent that holds the role, or takes it away.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Make roles” (`roles.manage`).",
+        "operationId": "roles.set_tool",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/tool_grants": {
+      "get": {
+        "tags": [
+          "tool_grants"
+        ],
+        "summary": "Lists which agent or role has which tool, and who gave it.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "tool_grants.list"
+      }
+    },
+    "/api/v1/tool_grants/set": {
+      "post": {
+        "tags": [
+          "tool_grants"
+        ],
+        "summary": "Gives one agent a tool that the caller can use too, or takes it away.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "tool_grants.set"
+      }
+    },
+    "/api/v1/agents": {
+      "get": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Lists the agents with their roles, sponsors and parents, and what suspends them.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "agents.list"
+      }
+    },
+    "/api/v1/agents/{id}": {
+      "get": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Shows one agent: its role, sponsors and parent, what it may do and what suspends it.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "agents.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/add": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Adds an agent, makes the caller its sponsor and shows its first key once.",
+        "description": "Who can call it: People. When they are allowed: With “Add agents” (`agents.add`).",
+        "operationId": "agents.add"
+      }
+    },
+    "/api/v1/agents/{id}/add_to_org": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Brings an agent the caller sponsors in another organisation into this one too.",
+        "description": "Who can call it: People. When they are allowed: With “Add agents” (`agents.add`).",
+        "operationId": "agents.add_to_org",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/create_child": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Creates an agent below the caller, with the same sponsors, and shows its key once.",
+        "description": "Who can call it: Agents. When they are allowed: With “Add agents” (`agents.add`).",
+        "operationId": "agents.create_child"
+      }
+    },
+    "/api/v1/agents/{id}/set_role": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Gives an agent another role, but never that of an owner.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agents.set_role",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/remove": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Takes an agent out of the organisation; every agent below it is refused too.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agents.remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/suspend": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Refuses an agent, and every agent below it, until the suspension is lifted.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`), also without a recent sign-in.",
+        "operationId": "agents.suspend",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/resume": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Lifts a suspension, never the stop's; what a manager of all agents set, only such a manager lifts.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agents.resume",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/set_child_rules": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Says whether an agent can create others, how many levels deep, and the most they get.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agents.set_child_rules",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/set_privilege": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Gives an agent one privilege beyond its role, or takes it back.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agents.set_privilege",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/restrict": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Takes tools or privileges away from an agent, whatever else gives them to it.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agents.restrict",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/lift_restriction": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Gives back tools or privileges; what a manager of all agents took, only such a person gives back.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agents.lift_restriction",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/ask_sponsor": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Asks a person to become a sponsor of an agent, which counts once they accept.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agents.ask_sponsor",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/take_over": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Puts the caller in the place of the person behind a child agent, once that person has left.",
+        "description": "Who can call it: People. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agents.take_over",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/accept": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Makes the caller a sponsor of an agent, once they were asked.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "agents.accept",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agents/{id}/step_back": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Ends the caller's sponsorship of an agent, or turns down the request for it.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "agents.step_back",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/agent_keys": {
+      "get": {
+        "tags": [
+          "agent_keys"
+        ],
+        "summary": "Lists the keys of an agent, but never a key itself.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agent_keys.list"
+      }
+    },
+    "/api/v1/agent_keys/issue": {
+      "post": {
+        "tags": [
+          "agent_keys"
+        ],
+        "summary": "Makes a key with which an agent calls the app, and shows it once.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agent_keys.issue"
+      }
+    },
+    "/api/v1/agent_keys/{id}/revoke": {
+      "post": {
+        "tags": [
+          "agent_keys"
+        ],
+        "summary": "Ends a key of an agent; the next call with it is refused.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Manage all agents” (`agents.manage`).",
+        "operationId": "agent_keys.revoke",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/runtime_connection_keys": {
+      "get": {
+        "tags": [
+          "runtime_connection_keys"
+        ],
+        "summary": "Lists the keys of the organisation's controllers, but never a key itself.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Manage controllers” (`controllers.manage`).",
+        "operationId": "runtime_connection_keys.list"
+      }
+    },
+    "/api/v1/runtime_connection_keys/issue": {
+      "post": {
+        "tags": [
+          "runtime_connection_keys"
+        ],
+        "summary": "Makes the key with which a controller connects, and shows it once.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Manage controllers” (`controllers.manage`).",
+        "operationId": "runtime_connection_keys.issue"
+      }
+    },
+    "/api/v1/runtime_connection_keys/{id}/revoke": {
+      "post": {
+        "tags": [
+          "runtime_connection_keys"
+        ],
+        "summary": "Ends the key of a controller, which is refused from then on.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Manage controllers” (`controllers.manage`).",
+        "operationId": "runtime_connection_keys.revoke",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/oauth_connections": {
+      "get": {
+        "tags": [
+          "oauth_connections"
+        ],
+        "summary": "Lists the external agents the caller connected.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "oauth_connections.list"
+      }
+    },
+    "/api/auth/oauth_connections/allow": {
+      "post": {
+        "tags": [
+          "oauth_connections"
+        ],
+        "summary": "Lets an external agent act as a new agent or as one the caller sponsors.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "oauth_connections.allow"
+      }
+    },
+    "/api/v1/oauth_connections/{id}/withdraw": {
+      "post": {
+        "tags": [
+          "oauth_connections"
+        ],
+        "summary": "Ends a connection the caller allowed; the external agent's next call is refused.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "oauth_connections.withdraw",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/company_sign_ins": {
+      "get": {
+        "tags": [
+          "company_sign_ins"
+        ],
+        "summary": "Lists the company sign-ins of the organisation.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Company sign-in and directory” (`company_sign_ins.manage`).",
+        "operationId": "company_sign_ins.list"
+      },
+      "post": {
+        "tags": [
+          "company_sign_ins"
+        ],
+        "summary": "Connects a company's sign-in, which nobody can use before its domain is proven.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Company sign-in and directory” (`company_sign_ins.manage`).",
+        "operationId": "company_sign_ins.create"
+      }
+    },
+    "/api/v1/company_sign_ins/{id}": {
+      "delete": {
+        "tags": [
+          "company_sign_ins"
+        ],
+        "summary": "Removes a company sign-in from the organisation.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Company sign-in and directory” (`company_sign_ins.manage`).",
+        "operationId": "company_sign_ins.delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "company_sign_ins"
+        ],
+        "summary": "Changes the settings of a company sign-in.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Company sign-in and directory” (`company_sign_ins.manage`).",
+        "operationId": "company_sign_ins.update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/company_sign_ins/{id}/verify_domain": {
+      "post": {
+        "tags": [
+          "company_sign_ins"
+        ],
+        "summary": "Checks that the internet domain is the company's, which opens its sign-in.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Company sign-in and directory” (`company_sign_ins.manage`).",
+        "operationId": "company_sign_ins.verify_domain",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/auth/company_sign_ins/connect": {
+      "post": {
+        "tags": [
+          "company_sign_ins"
+        ],
+        "summary": "Joins the caller's existing account to the sign-in of their company.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "company_sign_ins.connect"
+      }
+    },
+    "/api/v1/directories": {
+      "get": {
+        "tags": [
+          "directories"
+        ],
+        "summary": "Lists the staff directories of the organisation.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Company sign-in and directory” (`company_sign_ins.manage`).",
+        "operationId": "directories.list"
+      },
+      "post": {
+        "tags": [
+          "directories"
+        ],
+        "summary": "Connects a staff directory and shows once the secret it calls with.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Company sign-in and directory” (`company_sign_ins.manage`).",
+        "operationId": "directories.create"
+      }
+    },
+    "/api/v1/directories/{id}": {
+      "delete": {
+        "tags": [
+          "directories"
+        ],
+        "summary": "Disconnects a staff directory from the organisation.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Company sign-in and directory” (`company_sign_ins.manage`).",
+        "operationId": "directories.delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/exports": {
+      "get": {
+        "tags": [
+          "exports"
+        ],
+        "summary": "Lists the downloads the caller asked for.",
+        "description": "Who can call it: People, Agents. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "exports.list"
+      }
+    },
+    "/api/v1/exports/{id}/download": {
+      "get": {
+        "tags": [
+          "exports"
+        ],
+        "summary": "Opens a download the caller asked for, within 24 hours after it is ready.",
+        "description": "Who can call it: People, Agents. When they are allowed: Without a privilege, for what is theirs, after a recent sign-in.",
+        "operationId": "exports.download",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/orgs": {
+      "get": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Shows the organisation and a stop in force; of a closed one only its name and that it is closed.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "orgs.get"
+      },
+      "patch": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Changes the organisation's name, or whether it requires a second factor.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Organisation settings” (`orgs.update`).",
+        "operationId": "orgs.update"
+      }
+    },
+    "/api/v1/orgs/stop": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Refuses every agent at once, ends their sessions and withdraws external connections.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Stop all agents and lift that” (`orgs.stop`), also without a recent sign-in.",
+        "operationId": "orgs.stop"
+      }
+    },
+    "/api/v1/orgs/lift_stop": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Lifts the stop of all agents; none of them starts again by itself.",
+        "description": "Who can call it: People. When they are allowed: With “Stop all agents and lift that” (`orgs.stop`).",
+        "operationId": "orgs.lift_stop"
+      }
+    },
+    "/api/v1/orgs/resume_agents": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Lets one agent, or all, work again that the stop halted.",
+        "description": "Who can call it: People. When they are allowed: With “Stop all agents and lift that” (`orgs.stop`).",
+        "operationId": "orgs.resume_agents"
+      }
+    },
+    "/api/v1/orgs/request_export": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Prepares a download of the organisation's data.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Download the organisation's data” (`orgs.export`).",
+        "operationId": "orgs.request_export"
+      }
+    },
+    "/api/v1/orgs/request_deletion": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Closes the organisation at once and erases it after 14 days.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Delete the organisation and undo that” (`orgs.delete`).",
+        "operationId": "orgs.request_deletion"
+      }
+    },
+    "/api/v1/orgs/undo_deletion": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Opens a closed organisation again, without its paid plan, before it is erased.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Delete the organisation and undo that” (`orgs.delete`).",
+        "operationId": "orgs.undo_deletion"
+      }
+    },
+    "/.well-known/oauth-protected-resource/mcp/o/{id}": {
+      "get": {
+        "tags": [
+          "mcp_addresses"
+        ],
+        "summary": "Names the sign-in service to a program that asks at an organisation's MCP address.",
+        "description": "Who can call it: Everybody. When they are allowed: Always.",
+        "operationId": "mcp_addresses.describe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/audit_entries": {
+      "get": {
+        "tags": [
+          "audit_entries"
+        ],
+        "summary": "Lists what people, agents, controllers, the operator and the app did in the organisation.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "audit_entries.list"
+      }
+    },
+    "/api/v1/audit_entries/own": {
+      "get": {
+        "tags": [
+          "audit_entries"
+        ],
+        "summary": "Lists the caller's sign-ins, failed ones too, and the changes to their account.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "audit_entries.list_own"
+      }
+    },
+    "/api/v1/events/stream": {
+      "get": {
+        "tags": [
+          "events"
+        ],
+        "summary": "Says as it happens which lists of the organisation changed, but not what is in them.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "events.stream"
+      }
+    },
+    "/api/v1/search/query": {
+      "post": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Finds up to ten people, ten agents and ten log entries by the beginnings of words.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "search.query"
+      }
+    },
+    "/api/v1/files/{id}": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Delivers one picture; one the caller may not see counts as not found.",
+        "description": "Who can call it: People, Agents. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "files.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/pictures/set": {
+      "post": {
+        "tags": [
+          "pictures"
+        ],
+        "summary": "Sets the caller's picture, without hidden data such as where it was taken.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "pictures.set"
+      }
+    },
+    "/api/v1/pictures/remove": {
+      "post": {
+        "tags": [
+          "pictures"
+        ],
+        "summary": "Removes the caller's picture.",
+        "description": "Who can call it: People. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "pictures.remove"
+      }
+    },
+    "/api/v1/logos/set": {
+      "post": {
+        "tags": [
+          "logos"
+        ],
+        "summary": "Sets the organisation's logo, which its members see.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Organisation settings” (`orgs.update`).",
+        "operationId": "logos.set"
+      }
+    },
+    "/api/v1/logos/remove": {
+      "post": {
+        "tags": [
+          "logos"
+        ],
+        "summary": "Removes the organisation's logo.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Organisation settings” (`orgs.update`).",
+        "operationId": "logos.remove"
+      }
+    },
+    "/api/v1/subscriptions": {
+      "get": {
+        "tags": [
+          "subscriptions"
+        ],
+        "summary": "Shows the organisation's plan, its trial and how many people it is paid for.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Billing” (`billing.manage`).",
+        "operationId": "subscriptions.get"
+      }
+    },
+    "/api/v1/subscriptions/start": {
+      "post": {
+        "tags": [
+          "subscriptions"
+        ],
+        "summary": "Opens the payment page for a plan, which counts once the payment provider confirms it.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Billing” (`billing.manage`).",
+        "operationId": "subscriptions.start"
+      }
+    },
+    "/api/v1/subscriptions/cancel": {
+      "post": {
+        "tags": [
+          "subscriptions"
+        ],
+        "summary": "Cancels the plan, which runs until the paid time is over.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Billing” (`billing.manage`).",
+        "operationId": "subscriptions.cancel"
+      }
+    },
+    "/api/v1/subscriptions/restore": {
+      "post": {
+        "tags": [
+          "subscriptions"
+        ],
+        "summary": "Takes a cancellation back while the paid time still runs.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Billing” (`billing.manage`).",
+        "operationId": "subscriptions.restore"
+      }
+    },
+    "/api/v1/subscriptions/open_portal": {
+      "post": {
+        "tags": [
+          "subscriptions"
+        ],
+        "summary": "Opens the payment provider's page for the card and the invoices.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Billing” (`billing.manage`).",
+        "operationId": "subscriptions.open_portal"
+      }
+    },
+    "/api/v1/flags": {
+      "get": {
+        "tags": [
+          "flags"
+        ],
+        "summary": "Says which functions are on for the caller, and the numbers of caller and organisation in analytics.",
+        "description": "Who can call it: People, Agents. When they are allowed: Without a privilege, for what is theirs.",
+        "operationId": "flags.list"
+      }
+    },
+    "/api/v1/analytics/forward": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Passes a report of the browser on, without cookies and the visitor's address.",
+        "description": "Who can call it: Everybody. When they are allowed: Always.",
+        "operationId": "analytics.forward"
+      }
+    },
+    "/api/v1/app_settings": {
+      "get": {
+        "tags": [
+          "app_settings"
+        ],
+        "summary": "Shows who can sign up and create an organisation, whether plans are sold, and the notice.",
+        "description": "Who can call it: Everybody. When they are allowed: Always.",
+        "operationId": "app_settings.get"
+      }
+    },
+    "/api/v1/health/live": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Says whether the server runs.",
+        "description": "Who can call it: Everybody. When they are allowed: Always.",
+        "operationId": "health.live",
+        "responses": {
+          "200": {
+            "description": "The running revision",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Health",
+                  "description": "What the operations of health answer when all is well.",
+                  "type": "object",
+                  "properties": {
+                    "revision": {
+                      "description": "Revision of the running server, from the declared REVISION setting.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "revision"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found: `urn:problem:not-found`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Problem",
+                  "description": "A safe public refusal. Driver diagnostics and request data never enter these fields.",
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "description": "Fixed safe explanation from the problem definition.",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "URI containing only the server-generated request ID.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "HTTP status, equal to the response's actual status.",
+                      "type": "integer",
+                      "format": "uint16",
+                      "maximum": 65535,
+                      "minimum": 0
+                    },
+                    "title": {
+                      "description": "Public title of the problem definition.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "Stable URI identifying the public problem definition.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "instance"
+                  ]
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed: `urn:problem:method-not-allowed`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Problem",
+                  "description": "A safe public refusal. Driver diagnostics and request data never enter these fields.",
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "description": "Fixed safe explanation from the problem definition.",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "URI containing only the server-generated request ID.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "HTTP status, equal to the response's actual status.",
+                      "type": "integer",
+                      "format": "uint16",
+                      "maximum": 65535,
+                      "minimum": 0
+                    },
+                    "title": {
+                      "description": "Public title of the problem definition.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "Stable URI identifying the public problem definition.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "instance"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error: `urn:problem:internal`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Problem",
+                  "description": "A safe public refusal. Driver diagnostics and request data never enter these fields.",
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "description": "Fixed safe explanation from the problem definition.",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "URI containing only the server-generated request ID.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "HTTP status, equal to the response's actual status.",
+                      "type": "integer",
+                      "format": "uint16",
+                      "maximum": 65535,
+                      "minimum": 0
+                    },
+                    "title": {
+                      "description": "Public title of the problem definition.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "Stable URI identifying the public problem definition.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "instance"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable: `urn:problem:request-timeout`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Problem",
+                  "description": "A safe public refusal. Driver diagnostics and request data never enter these fields.",
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "description": "Fixed safe explanation from the problem definition.",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "URI containing only the server-generated request ID.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "HTTP status, equal to the response's actual status.",
+                      "type": "integer",
+                      "format": "uint16",
+                      "maximum": 65535,
+                      "minimum": 0
+                    },
+                    "title": {
+                      "description": "Public title of the problem definition.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "Stable URI identifying the public problem definition.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "instance"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Says whether the server reaches its database.",
+        "description": "Who can call it: Everybody. When they are allowed: Always.",
+        "operationId": "health.ready",
+        "responses": {
+          "200": {
+            "description": "The running revision",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Health",
+                  "description": "What the operations of health answer when all is well.",
+                  "type": "object",
+                  "properties": {
+                    "revision": {
+                      "description": "Revision of the running server, from the declared REVISION setting.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "revision"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found: `urn:problem:not-found`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Problem",
+                  "description": "A safe public refusal. Driver diagnostics and request data never enter these fields.",
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "description": "Fixed safe explanation from the problem definition.",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "URI containing only the server-generated request ID.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "HTTP status, equal to the response's actual status.",
+                      "type": "integer",
+                      "format": "uint16",
+                      "maximum": 65535,
+                      "minimum": 0
+                    },
+                    "title": {
+                      "description": "Public title of the problem definition.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "Stable URI identifying the public problem definition.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "instance"
+                  ]
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed: `urn:problem:method-not-allowed`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Problem",
+                  "description": "A safe public refusal. Driver diagnostics and request data never enter these fields.",
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "description": "Fixed safe explanation from the problem definition.",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "URI containing only the server-generated request ID.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "HTTP status, equal to the response's actual status.",
+                      "type": "integer",
+                      "format": "uint16",
+                      "maximum": 65535,
+                      "minimum": 0
+                    },
+                    "title": {
+                      "description": "Public title of the problem definition.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "Stable URI identifying the public problem definition.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "instance"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error: `urn:problem:internal`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Problem",
+                  "description": "A safe public refusal. Driver diagnostics and request data never enter these fields.",
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "description": "Fixed safe explanation from the problem definition.",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "URI containing only the server-generated request ID.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "HTTP status, equal to the response's actual status.",
+                      "type": "integer",
+                      "format": "uint16",
+                      "maximum": 65535,
+                      "minimum": 0
+                    },
+                    "title": {
+                      "description": "Public title of the problem definition.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "Stable URI identifying the public problem definition.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "instance"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable: `urn:problem:request-timeout` or `urn:problem:unavailable`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Problem",
+                  "description": "A safe public refusal. Driver diagnostics and request data never enter these fields.",
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "description": "Fixed safe explanation from the problem definition.",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "URI containing only the server-generated request ID.",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "HTTP status, equal to the response's actual status.",
+                      "type": "integer",
+                      "format": "uint16",
+                      "maximum": 65535,
+                      "minimum": 0
+                    },
+                    "title": {
+                      "description": "Public title of the problem definition.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "Stable URI identifying the public problem definition.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "instance"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Lists the sessions of agents and how far each has come.",
+        "description": "Who can call it: People, Agents. When they are allowed: With “Read content” (`content.read`).",
+        "operationId": "sessions.list"
+      }
+    },
+    "/api/v1/sessions/start": {
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Starts an agent with a task on one of the organisation's controllers.",
+        "description": "Who can call it: People. When they are allowed: With “Change content” (`content.write`).",
+        "operationId": "sessions.start"
+      }
+    },
+    "/api/v1/sessions/{id}/stop": {
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Stops a session; its key is refused at once, even if the controller cannot be reached.",
+        "description": "Who can call it: People, Agents. When they are allowed: If they manage the agent, or with “Change content” (`content.write`), also without a recent sign-in.",
+        "operationId": "sessions.stop",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/dispatches": {
+      "get": {
+        "tags": [
+          "dispatches"
+        ],
+        "summary": "Lists the sessions the calling controller is to start or has started, and which it must end.",
+        "description": "Who can call it: Controllers. When they are allowed: If it concerns the controller itself.",
+        "operationId": "dispatches.list"
+      }
+    },
+    "/api/v1/dispatches/{id}/claim": {
+      "post": {
+        "tags": [
+          "dispatches"
+        ],
+        "summary": "Gives the calling controller a session with a new key; the session's earlier keys stop working.",
+        "description": "Who can call it: Controllers. When they are allowed: If it concerns the controller itself.",
+        "operationId": "dispatches.claim",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    },
+    "/api/v1/dispatches/{id}/report": {
+      "post": {
+        "tags": [
+          "dispatches"
+        ],
+        "summary": "Records that a session has started or ended on the controller's machine.",
+        "description": "Who can call it: Controllers. When they are allowed: If it concerns the controller itself.",
+        "operationId": "dispatches.report",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "style": "simple"
+          }
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "users",
+      "description": "Invites people, gives them roles, removes them, and hands over or erases a person's own data."
+    },
+    {
+      "name": "roles",
+      "description": "Makes the roles an organisation adds to the app's own, and gives tools to a role."
+    },
+    {
+      "name": "tool_grants",
+      "description": "Says which agent or role has which tool, and gives or takes one agent's tools."
+    },
+    {
+      "name": "agents",
+      "description": "Adds agents, sets what each may do and who sponsors it, suspends and removes them."
+    },
+    {
+      "name": "agent_keys",
+      "description": "Makes and ends the keys with which agents call the app."
+    },
+    {
+      "name": "runtime_connection_keys",
+      "description": "Makes and ends the keys of controllers, the programs that run agents on a machine."
+    },
+    {
+      "name": "oauth_connections",
+      "description": "Lets a person connect an external agent, such as their own Claude Code, and withdraw it."
+    },
+    {
+      "name": "company_sign_ins",
+      "description": "Connects the sign-in a company runs for its own people to its organisation."
+    },
+    {
+      "name": "directories",
+      "description": "Connects a company's staff directory, which adds people to its organisation and removes them."
+    },
+    {
+      "name": "orgs",
+      "description": "Shows and changes an organisation, stops all its agents, hands over its data and deletes it."
+    },
+    {
+      "name": "exports",
+      "description": "Hands a finished download to whoever asked for it."
+    },
+    {
+      "name": "mcp_addresses",
+      "description": "Tells a program where to sign in before it uses an organisation's tools."
+    },
+    {
+      "name": "audit_entries",
+      "description": "Shows who did what, for whom and with which credential."
+    },
+    {
+      "name": "events",
+      "description": "Tells an open page at once that a list changed, so that it loads the list again."
+    },
+    {
+      "name": "search",
+      "description": "Finds people, agents and entries of the audit log by the words somebody types."
+    },
+    {
+      "name": "files",
+      "description": "Shows a stored picture to those who may see it."
+    },
+    {
+      "name": "pictures",
+      "description": "Stores and removes a person's own picture."
+    },
+    {
+      "name": "logos",
+      "description": "Stores and removes the logo of an organisation."
+    },
+    {
+      "name": "subscriptions",
+      "description": "Lets an organisation choose a plan, try it, pay for it and cancel it."
+    },
+    {
+      "name": "flags",
+      "description": "Lets a function be on for one organisation, for a share of people or for all."
+    },
+    {
+      "name": "analytics",
+      "description": "Passes on what the browser reports of errors and use, so that it calls no other site."
+    },
+    {
+      "name": "app_settings",
+      "description": "Tells everybody how the whole app is set, and the operator's notice."
+    },
+    {
+      "name": "health",
+      "description": "Says whether the server runs and reaches its database."
+    },
+    {
+      "name": "sessions",
+      "description": "Starts an agent on a controller's machine, shows how far it has come, and stops it."
+    },
+    {
+      "name": "dispatches",
+      "description": "Gives a controller the sessions it is to start or end, and takes its reports."
+    }
+  ]
+}

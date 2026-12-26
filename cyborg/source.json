@@ -1,0 +1,179 @@
+{
+  "repository": "Civilian-Apps/cyborg",
+  "ref": "main",
+  "schema": "engine/contract/schema.sql",
+  "revision": "5c1a0384ed7caedbf61e052f62a780931c56d711",
+  "schemaSha256": "044b9d412cbbba532e29f1516f7de002c6b06d4997493f88323eaeec0abcfc29",
+  "kind": "local",
+  "dirty": false,
+  "publication": "draft",
+  "inputs": {
+    "engine/contract/schema.sql": "044b9d412cbbba532e29f1516f7de002c6b06d4997493f88323eaeec0abcfc29"
+  },
+  "diagramSha256": "a356cdc2d3a292a9fc5673766a3d08464cded537ddb45684bf2985109011d58b",
+  "renderer": {
+    "liam": "0.7.24",
+    "ingestion": "postgres"
+  },
+  "coverage": {
+    "tables": 74,
+    "columns": 641,
+    "foreignKeys": 43
+  },
+  "migrations": [
+    {
+      "path": "engine/contract/migrations/20261224030000_backup.sql",
+      "sha256": "a41c335e48757d2b98703beef9f82e8c70f49ff765358a1564334ce7b3347966"
+    },
+    {
+      "path": "engine/contract/migrations/20261224040000_better_auth.sql",
+      "sha256": "d7e3cdf0d59e4dcd9a1403559d2af69688d63bfe7d6efb66aee17eadc6760a5c"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050000_identity.sql",
+      "sha256": "b64e67e0c241bf7819af3893f3a47cef6c64d00ba542aa508f0f4a452aaf8192"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050100_core.sql",
+      "sha256": "d9d778dbdb5a697367091a1cfbd612cfc1a26f8bc49bea222d8a20958ab29594"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050200_realtime.sql",
+      "sha256": "55bd87efc996050f0900b25f122adb228974829f8f048d689453c09e3a398e82"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050300_audit.sql",
+      "sha256": "87094e74f6ac84c3c79c3675e9cf696bbfa2f046cc1efdf7e79f43c3cca95938"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050400_billing.sql",
+      "sha256": "d176e8458bc48c96c8db01433f29fdc0c065b13383d1e634ea4da92f4ecb926a"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050500_auth.sql",
+      "sha256": "33b0a23ebf17069036ed69aae89851f5524044935b0dce9964097dcc706cd30e"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050600_encryption.sql",
+      "sha256": "76a58b06c009e0b67566816c5cba52bb90a3e775b20dcc27c7e52f8f484bbb2c"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050700_integrations.sql",
+      "sha256": "f10f2bbc7ee3dfc96d1d23386b61218da55c41d765042ba42387f740e4bb8733"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050800_files.sql",
+      "sha256": "0e3f4fbc4d7f5ea4311528f4b6f779a265d01d963efe1d8c11dc5b2199315ffd"
+    },
+    {
+      "path": "engine/contract/migrations/20261224050900_analytics.sql",
+      "sha256": "a5617241c036265a27874e654ddd7d0409be11b7149be8e9de8c9a82514b8f98"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060000_guards.sql",
+      "sha256": "1b264c142d9deaf69d5808034fe77dd22eef2527a6dcea4ced7568014b911117"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060100_removals.sql",
+      "sha256": "92e4b20faaa680b9ca19006300b4fb9e23dd32b66cff301dccfe46a140309bd8"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060200_rights.sql",
+      "sha256": "43c2457e8759dd8d7080e19f203f70b318e672e0d5978c96e1ab1198e747ba8e"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060300_admission.sql",
+      "sha256": "91fd7e27bbd266dbc918c083e6b638490dac5bcbcac21ab7dc124ae13497ea93"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060400_giving.sql",
+      "sha256": "9288ac7cb4933ea7c3843749711df8385abfc6503a0a5f0fbd28592848120c78"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060410_tools.sql",
+      "sha256": "da0fcdef466b8a58e313f8b17ab36526c3d29faed01c587ab5e79876b4f066ba"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060420_agents.sql",
+      "sha256": "70fa0fe3fe8dd0ff561bfaa79163f9c1e10c99e561ec826820c986f35ea3ea6c"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060430_keys.sql",
+      "sha256": "2de7930de329c0c7c91723ad26145aec033b45984e1fe473566a2ff81094c0cf"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060500_kept_answers.sql",
+      "sha256": "31c64f29dd8ae599730f535ee617f17f9a6cfa41c33facb7fde0f71da4f79815"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060600_stopping.sql",
+      "sha256": "db2b6bc6a33881f40934abe97a21f1b4c06d958f1dcd0bc0629ed1c3fe94f629"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060700_close_account.sql",
+      "sha256": "5490acbbe3d8f1b2b3f602a2add4c642b281f6567dfa7fce4e327a33704e4fda"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060710_export_rows.sql",
+      "sha256": "775b4d655b7e53dc824447877bc6400d486f4c77aedb70d03f8332254752ad56"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060720_find_members.sql",
+      "sha256": "e24ba9af9374450bcfd4a91d01975cc4664c2aa07dcdbe721105f29672d69eea"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060730_products.sql",
+      "sha256": "8534f30ed0ebecd10172019c869144bf739984b298ae4409cacd0a5d64bd7cbc"
+    },
+    {
+      "path": "engine/contract/migrations/20261224060800_limits.sql",
+      "sha256": "97c628cd43eae655a2601cb1bd69e224873f99b870a7cb435bbd8bab1c24ca35"
+    },
+    {
+      "path": "engine/contract/migrations/20261224070000_work.sql",
+      "sha256": "59443aaca0ce5a3a300884c16e85b72a658772f713274ea5df43a77dfeb88f2f"
+    },
+    {
+      "path": "engine/contract/migrations/20261225015500_runtime_history.sql",
+      "sha256": "67c58fcbc0d502b28e72e17cde7e731c22260f6131ee6a7ffaebc8d962ed4f9f"
+    },
+    {
+      "path": "engine/contract/migrations/20261225042000_contract_data.sql",
+      "sha256": "4693143b333a153320fd9421c52225bdaf7d5ad9624cf4c5acfb64bf1cf94557"
+    }
+  ],
+  "rulesSha256": "2b9283cdd22d1facde6574730a635063adc27f6b07552b0dda2cacca1cf46678",
+  "apiDocs": {
+    "metadataSha256": "6af1baafbfbfdb555b4f105f4f27df9b0386945959a66557466b6173eba014f2",
+    "openapiSha256": "77cf87d73c37d7cfdd1bc2159e8a7e51ddfd7bc4cef0c94a61c824af603dc1d0",
+    "operations": 87,
+    "serviceCatalog": {
+      "sha256": "596724c2e757cc0dbd00b35897055fa519cf02982ff96800a63c95eac2b2afcf",
+      "operations": 32
+    },
+    "inputs": {
+      "engine/contract/generated/contract.md": "2c55f86c2d0bfbeaa0ad1c916878635da8a036390ddae661ed4fca9136b19772",
+      "engine/contract/generated/openapi.json": "77cf87d73c37d7cfdd1bc2159e8a7e51ddfd7bc4cef0c94a61c824af603dc1d0",
+      "engine/contract/schema.sql": "044b9d412cbbba532e29f1516f7de002c6b06d4997493f88323eaeec0abcfc29",
+      "engine/contract/src/api.rs": "dd4ac0506a0e68abf30e8a10a9f598bdb9187d251b007155f6fd40d6e6196d2c",
+      "engine/contract/src/api/auth.rs": "fc29f9da4ceafd5d7cd398e622fc162941aa4f43c34d52a272a04c0483f18e03",
+      "engine/contract/src/api/modules.rs": "3c1009586b465c1481f6f7fbd056f1f8426330bf275557ee2f11af00ffc4ffa4",
+      "engine/contract/src/api/orgs.rs": "3a48fa1216ac75512719e1a70b6cf851494775ece269f17e0a915e143bd71fe4",
+      "engine/contract/src/api/work.rs": "fec8f470930c11c682e459a4f70fbe10165f07fa5deb502fff0c07d2826b97d9",
+      "engine/contract/src/architecture.rs": "232499ac42e53842051626c5c1e2a0c15f7697dae2b245acffe73d8c496c2a63",
+      "engine/contract/src/env.rs": "fa58aa179c7aca68b67a8697d0e9fba668dadf0cd7d0d2d2ed81166a72ca0d60",
+      "engine/contract/src/env/others.rs": "c49594e7c4da868eac9263a8d9ab5392f1ce127c81d2ed8a9acf9429974ff7de",
+      "engine/contract/src/env/server.rs": "b06edd58df7c7e43d0f4dc18a0f759fddf3ac1b95f045da5f87b87396883e69e",
+      "engine/contract/src/env/sign_in_service.rs": "1dac9f3e6418e46538db8a0b9f2a37a47441daa384d44dafdc27b0d04b3bad93",
+      "engine/contract/src/lib.rs": "e646d3827c77182a4fec0a7e718e817131edce46b3027328e6cc363a05634c63",
+      "engine/contract/src/tools.rs": "4917024128106e31c335ef5a8e7261fcc83da31af697c532444029a0a30e155a"
+    }
+  },
+  "architecture": {
+    "architectureSha256": "fe63fd3d3641962b21c16bdec506df7f0b0bf84236a6497124634ea297108f3f",
+    "catalogSha256": "596724c2e757cc0dbd00b35897055fa519cf02982ff96800a63c95eac2b2afcf",
+    "nodes": 152,
+    "connections": 140,
+    "openEnds": 94
+  }
+}

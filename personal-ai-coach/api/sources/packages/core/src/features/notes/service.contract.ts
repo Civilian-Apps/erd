@@ -97,7 +97,8 @@ export const deleteNote = defineService(inputs.deleteNoteInput, deleteResultSche
   access: 'entitled-write',
   effect: 'delete',
   tables: { notes: 'delete' },
-  retry: 'Inspect state after uncertain outcomes; never infer rollback from a response failure.',
+  retry:
+    'Recompute impact in the delete transaction and refuse when it differs from the impact token. Inspect state after an uncertain outcome.',
   source: 'packages/core/src/features/notes/service.contract.ts#deleteNote',
   requirement: 'docs/feature-specs/F6-notes.md',
   errors: [
@@ -116,10 +117,9 @@ export const previewNoteDeletion = defineService(
   noteDeletionPreviewSchema,
   {
     access: 'entitled-write',
-    effect: 'write',
+    effect: 'read',
     tables: { notes: 'read' },
-    retry:
-      'Preview does not authorize deletion. Commit rechecks actor, target, impact, expiry and application approval; incomplete impact fails closed.',
+    retry: 'Read-only and safe to retry. Fails closed when complete impact cannot be established.',
     source: 'packages/core/src/features/notes/service.contract.ts#previewNoteDeletion',
     requirement: 'docs/feature-specs/F6-notes.md',
     errors: [

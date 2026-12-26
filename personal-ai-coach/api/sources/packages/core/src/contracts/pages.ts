@@ -99,7 +99,13 @@ export const overlays = {
     owner: 'F6 Notes',
     history: 'none',
     input: noteEditorInputSchema,
-    procedures: ['notes.get', 'notes.create', 'notes.update', 'notes.delete'],
+    procedures: [
+      'notes.get',
+      'notes.create',
+      'notes.update',
+      'notes.preview_deletion',
+      'notes.delete',
+    ],
   } satisfies OverlayDef<typeof noteEditorInputSchema>,
 } as const
 
@@ -150,7 +156,7 @@ export const pages = [
     screen: 'objectives',
     owner: 'F3 Objectives',
     implementation: 'pending',
-    reads: ['record.query'],
+    reads: ['dashboard.get'],
     writes: ['objectives.create'],
     columns: { projection: 'objective', fields: ['short_code', 'title', 'progress_pct'] },
   },
@@ -165,6 +171,7 @@ export const pages = [
     writes: [
       'objectives.create',
       'objectives.update',
+      'objectives.preview_deletion',
       'objectives.delete',
       'results.create',
       'actions.create',
@@ -186,6 +193,7 @@ export const pages = [
     writes: [
       'results.create',
       'results.update',
+      'results.preview_deletion',
       'results.delete',
       'result_logs.create',
       'result_logs.clear_comment',
@@ -214,6 +222,7 @@ export const pages = [
     writes: [
       'actions.create',
       'actions.update',
+      'actions.preview_deletion',
       'actions.delete',
       'action_logs.create',
       'action_logs.clear_comment',
@@ -231,7 +240,7 @@ export const pages = [
     owner: 'F6 Notes',
     implementation: 'pending',
     reads: ['notes.list'],
-    writes: ['notes.delete'],
+    writes: ['notes.preview_deletion', 'notes.delete'],
     columns: { projection: 'note', fields: ['recorded_at', 'text'] },
   },
   {
@@ -241,7 +250,7 @@ export const pages = [
     owner: 'F6 Notes',
     implementation: 'pending',
     reads: ['notes.get'],
-    writes: ['notes.update', 'notes.delete'],
+    writes: ['notes.update', 'notes.preview_deletion', 'notes.delete'],
     columns: { projection: 'note', fields: ['recorded_at', 'text'] },
   },
   {
@@ -326,7 +335,7 @@ export const pages = [
     owner: 'F2 Cycles',
     implementation: 'pending',
     reads: ['cycles.get'],
-    writes: ['cycles.update', 'cycles.delete'],
+    writes: ['cycles.update', 'cycles.preview_deletion', 'cycles.delete'],
     columns: { projection: 'cycle', fields: ['start_at', 'end_at', 'intention', 'status'] },
   },
   {

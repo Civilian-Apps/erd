@@ -8,7 +8,6 @@ import {
   getResult,
   listHabitLogs,
   listResultLogs,
-  listResults,
   previewResultDeletion,
   setHabitLog,
   updateResult,
@@ -26,7 +25,7 @@ export const resultsContract = {
       .route({
         summary: 'Preview result deletion impact',
         description:
-          'Return complete server impact and a trusted application approval URL. Missing impact or approval blocks deletion; preview possession is not consent.',
+          'Return the complete deletion impact and an impact token. Read-only; fails closed when complete impact cannot be established.',
       })
       .meta({
         access: 'entitled-write',
@@ -46,17 +45,6 @@ export const resultsContract = {
       })
       .input(inputs.orpcCreateResultInput)
       .output(resultWriteResultSchema),
-  ),
-  list: defineServiceApi(
-    listResults,
-    apiProcedure
-      .route({ summary: 'List results' })
-      .meta({
-        access: 'retained-read',
-        implementation: 'contract-only',
-      })
-      .input(inputs.listResultsInput)
-      .output(pageSchema(resultSchema)),
   ),
   get: defineServiceApi(
     getResult,
@@ -86,7 +74,7 @@ export const resultsContract = {
       .route({
         summary: 'Delete result',
         description:
-          'Permanently delete an owned result. Requires an actor/target/impact/expiry-bound server preview and genuine application approval, checked and consumed atomically with deletion. Fail closed on incomplete or changed impact.',
+          'Permanently delete an owned result after the person confirms the previewed impact. The impact is recomputed in the transaction; a changed impact is refused.',
       })
       .meta({
         access: 'entitled-write',

@@ -1,0 +1,1052 @@
+{
+  "services": [
+    {
+      "path": "users",
+      "feature": "service:users",
+      "description": "Invites people, gives them roles, removes them, and hands over or erases a person's own data.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "auth.removals": "use",
+        "auth.keys": "use",
+        "auth.agent_connections": "use",
+        "auth.agent_sponsors": "use",
+        "auth.account_closings": "use",
+        "auth.exports": "use",
+        "auth.app_limits": "use"
+      }
+    },
+    {
+      "path": "roles",
+      "feature": "service:roles",
+      "description": "Makes the roles an organisation adds to the app's own, and gives tools to a role.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "auth.app_roles": "use",
+        "auth.sensitive_privileges": "use",
+        "auth.tool_grants": "use"
+      }
+    },
+    {
+      "path": "tool_grants",
+      "feature": "service:tool_grants",
+      "description": "Says which agent or role has which tool, and gives or takes one agent's tools.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "auth.tool_grants": "use"
+      }
+    },
+    {
+      "path": "agents",
+      "feature": "service:agents",
+      "description": "Adds agents, sets what each may do and who sponsors it, suspends and removes them.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "auth.agents": "use",
+        "auth.agent_places": "use",
+        "auth.agent_sponsors": "use",
+        "auth.agent_privileges": "use",
+        "auth.agent_restrictions": "use",
+        "auth.agent_suspensions": "use",
+        "auth.agent_connections": "use",
+        "auth.keys": "use",
+        "auth.tool_grants": "use"
+      }
+    },
+    {
+      "path": "agent_keys",
+      "feature": "service:agent_keys",
+      "description": "Makes and ends the keys with which agents call the app.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "auth.keys": "use"
+      }
+    },
+    {
+      "path": "runtime_connection_keys",
+      "feature": "service:runtime_connection_keys",
+      "description": "Makes and ends the keys of controllers, the programs that run agents on a machine.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "auth.keys": "use"
+      }
+    },
+    {
+      "path": "oauth_connections",
+      "feature": "service:oauth_connections",
+      "description": "Lets a person connect an external agent, such as their own Claude Code, and withdraw it.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "auth.agent_connections": "use",
+        "auth.products": "use",
+        "auth.agents": "use",
+        "auth.agent_places": "use",
+        "auth.agent_sponsors": "use"
+      }
+    },
+    {
+      "path": "company_sign_ins",
+      "feature": "service:company_sign_ins",
+      "description": "Connects the sign-in a company runs for its own people to its organisation.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {}
+    },
+    {
+      "path": "directories",
+      "feature": "service:directories",
+      "description": "Connects a company's staff directory, which adds people to its organisation and removes them.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {}
+    },
+    {
+      "path": "orgs",
+      "feature": "service:orgs",
+      "description": "Shows and changes an organisation, stops all its agents, hands over its data and deletes it.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "auth.org_stops": "use",
+        "auth.org_closings": "use",
+        "auth.agent_suspensions": "use",
+        "auth.agent_connections": "use",
+        "auth.keys": "use",
+        "auth.exports": "use"
+      }
+    },
+    {
+      "path": "exports",
+      "feature": "service:exports",
+      "description": "Hands a finished download to whoever asked for it.",
+      "module": "auth",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "auth.exports": "use"
+      }
+    },
+    {
+      "path": "mcp_addresses",
+      "feature": "service:mcp_addresses",
+      "description": "Tells a program where to sign in before it uses an organisation's tools.",
+      "module": "mcp",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {}
+    },
+    {
+      "path": "audit_entries",
+      "feature": "service:audit_entries",
+      "description": "Shows who did what, for whom and with which credential.",
+      "module": "audit",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "audit.entries": "use"
+      }
+    },
+    {
+      "path": "events",
+      "feature": "service:events",
+      "description": "Tells an open page at once that a list changed, so that it loads the list again.",
+      "module": "realtime",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {}
+    },
+    {
+      "path": "search",
+      "feature": "service:search",
+      "description": "Finds people, agents and entries of the audit log by the words somebody types.",
+      "module": "search",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {}
+    },
+    {
+      "path": "files",
+      "feature": "service:files",
+      "description": "Shows a stored picture to those who may see it.",
+      "module": "files",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "files.files": "use"
+      }
+    },
+    {
+      "path": "pictures",
+      "feature": "service:pictures",
+      "description": "Stores and removes a person's own picture.",
+      "module": "files",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "files.files": "use"
+      }
+    },
+    {
+      "path": "logos",
+      "feature": "service:logos",
+      "description": "Stores and removes the logo of an organisation.",
+      "module": "files",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "files.files": "use"
+      }
+    },
+    {
+      "path": "subscriptions",
+      "feature": "service:subscriptions",
+      "description": "Lets an organisation choose a plan, try it, pay for it and cancel it.",
+      "module": "billing",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "billing.plan_limits": "use"
+      }
+    },
+    {
+      "path": "flags",
+      "feature": "service:flags",
+      "description": "Lets a function be on for one organisation, for a share of people or for all.",
+      "module": "analytics",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "analytics.subjects": "use"
+      }
+    },
+    {
+      "path": "analytics",
+      "feature": "service:analytics",
+      "description": "Passes on what the browser reports of errors and use, so that it calls no other site.",
+      "module": "analytics",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {}
+    },
+    {
+      "path": "app_settings",
+      "feature": "service:app_settings",
+      "description": "Tells everybody how the whole app is set, and the operator's notice.",
+      "module": "core",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "core.app_settings": "use",
+        "core.announcements": "use"
+      }
+    },
+    {
+      "path": "announcements",
+      "feature": "service:announcements",
+      "description": "Sets and withdraws the notice the operator shows to everybody.",
+      "module": "core",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "core.announcements": "use"
+      }
+    },
+    {
+      "path": "kept_answers",
+      "feature": "service:kept_answers",
+      "description": "Gives a repeated request its first answer, so that nothing is done twice.",
+      "module": "core",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "core.kept_answers": "use"
+      }
+    },
+    {
+      "path": "limits",
+      "feature": "service:limits",
+      "description": "Refuses a caller beyond the limit of a minute, counted for all servers together.",
+      "module": "core",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "core.call_counts": "use"
+      }
+    },
+    {
+      "path": "health",
+      "feature": "service:health",
+      "description": "Says whether the server runs and reaches its database.",
+      "module": "core",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {}
+    },
+    {
+      "path": "jobs",
+      "feature": "service:jobs",
+      "description": "Does work after the server has answered, or at a set time.",
+      "module": "jobs",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {}
+    },
+    {
+      "path": "encryption",
+      "feature": "service:encryption",
+      "description": "Seals values, so that a stolen database or backup does not show them.",
+      "module": "encryption",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "encryption.data_keys": "use"
+      }
+    },
+    {
+      "path": "accounts",
+      "feature": "service:accounts",
+      "description": "Calls an outside system with an organisation's account, without ever showing its secret.",
+      "module": "integrations",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "integrations.accounts": "use"
+      }
+    },
+    {
+      "path": "github",
+      "feature": "service:github",
+      "description": "Reads files of a linked GitHub repository exactly as they were at one commit.",
+      "module": "integrations",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "integrations.github_links": "use"
+      }
+    },
+    {
+      "path": "sessions",
+      "feature": "service:sessions",
+      "description": "Starts an agent on a controller's machine, shows how far it has come, and stops it.",
+      "module": "work/sessions",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "work.sessions": "use"
+      }
+    },
+    {
+      "path": "dispatches",
+      "feature": "service:dispatches",
+      "description": "Gives a controller the sessions it is to start or end, and takes its reports.",
+      "module": "work/sessions",
+      "effect": "other",
+      "readiness": "declared; implementation not verified",
+      "tables": {
+        "work.sessions": "use",
+        "work.controller_contacts": "use"
+      }
+    }
+  ],
+  "api": [
+    {
+      "operation": "users.list",
+      "service": "users",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "users.list_invitations",
+      "service": "users",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "users.invite",
+      "service": "users",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "users.cancel_invitation",
+      "service": "users",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "users.set_role",
+      "service": "users",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "users.remove",
+      "service": "users",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "users.export_data",
+      "service": "users",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "users.erase_personal_data",
+      "service": "users",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "roles.list",
+      "service": "roles",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "roles.create",
+      "service": "roles",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "roles.delete",
+      "service": "roles",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "roles.update",
+      "service": "roles",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "roles.rename",
+      "service": "roles",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "roles.set_tool",
+      "service": "roles",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "tool_grants.list",
+      "service": "tool_grants",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "tool_grants.set",
+      "service": "tool_grants",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.list",
+      "service": "agents",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.get",
+      "service": "agents",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.add",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.add_to_org",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.create_child",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.set_role",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.remove",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.suspend",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.resume",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.set_child_rules",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.set_privilege",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.restrict",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.lift_restriction",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.ask_sponsor",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.take_over",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.accept",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agents.step_back",
+      "service": "agents",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agent_keys.list",
+      "service": "agent_keys",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "agent_keys.issue",
+      "service": "agent_keys",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "agent_keys.revoke",
+      "service": "agent_keys",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "runtime_connection_keys.list",
+      "service": "runtime_connection_keys",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "runtime_connection_keys.issue",
+      "service": "runtime_connection_keys",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "runtime_connection_keys.revoke",
+      "service": "runtime_connection_keys",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "oauth_connections.list",
+      "service": "oauth_connections",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "oauth_connections.allow",
+      "service": "oauth_connections",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "oauth_connections.withdraw",
+      "service": "oauth_connections",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "company_sign_ins.list",
+      "service": "company_sign_ins",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "company_sign_ins.create",
+      "service": "company_sign_ins",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "company_sign_ins.delete",
+      "service": "company_sign_ins",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "company_sign_ins.update",
+      "service": "company_sign_ins",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "company_sign_ins.verify_domain",
+      "service": "company_sign_ins",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "company_sign_ins.connect",
+      "service": "company_sign_ins",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "directories.list",
+      "service": "directories",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "directories.create",
+      "service": "directories",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "directories.delete",
+      "service": "directories",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "exports.list",
+      "service": "exports",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "exports.download",
+      "service": "exports",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "orgs.get",
+      "service": "orgs",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "orgs.update",
+      "service": "orgs",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "orgs.stop",
+      "service": "orgs",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "orgs.lift_stop",
+      "service": "orgs",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "orgs.resume_agents",
+      "service": "orgs",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "orgs.request_export",
+      "service": "orgs",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "orgs.request_deletion",
+      "service": "orgs",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "orgs.undo_deletion",
+      "service": "orgs",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "mcp_addresses.describe",
+      "service": "mcp_addresses",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "audit_entries.list",
+      "service": "audit_entries",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "audit_entries.list_own",
+      "service": "audit_entries",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "events.stream",
+      "service": "events",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "search.query",
+      "service": "search",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "files.get",
+      "service": "files",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "pictures.set",
+      "service": "pictures",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "pictures.remove",
+      "service": "pictures",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "logos.set",
+      "service": "logos",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "logos.remove",
+      "service": "logos",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "subscriptions.get",
+      "service": "subscriptions",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "subscriptions.start",
+      "service": "subscriptions",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "subscriptions.cancel",
+      "service": "subscriptions",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "subscriptions.restore",
+      "service": "subscriptions",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "subscriptions.open_portal",
+      "service": "subscriptions",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "flags.list",
+      "service": "flags",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "analytics.forward",
+      "service": "analytics",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "app_settings.get",
+      "service": "app_settings",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "health.live",
+      "service": "health",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "health.ready",
+      "service": "health",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "sessions.list",
+      "service": "sessions",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "sessions.start",
+      "service": "sessions",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "sessions.stop",
+      "service": "sessions",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "dispatches.list",
+      "service": "dispatches",
+      "effect": "read",
+      "binding": "declared"
+    },
+    {
+      "operation": "dispatches.claim",
+      "service": "dispatches",
+      "effect": "write",
+      "binding": "declared"
+    },
+    {
+      "operation": "dispatches.report",
+      "service": "dispatches",
+      "effect": "write",
+      "binding": "declared"
+    }
+  ],
+  "mcp": [
+    {
+      "tool": "self_read",
+      "operation": "call",
+      "services": [
+        "agents"
+      ],
+      "binding": "declared"
+    },
+    {
+      "tool": "agents_create",
+      "operation": "call",
+      "services": [
+        "agents"
+      ],
+      "binding": "declared"
+    }
+  ],
+  "pages": [],
+  "overlays": [],
+  "widgets": [],
+  "prompts": [],
+  "events": [],
+  "serviceGranularity": "service",
+  "groupLabel": "Service",
+  "features": [
+    {
+      "id": "service:users",
+      "label": "users"
+    },
+    {
+      "id": "service:roles",
+      "label": "roles"
+    },
+    {
+      "id": "service:tool_grants",
+      "label": "tool_grants"
+    },
+    {
+      "id": "service:agents",
+      "label": "agents"
+    },
+    {
+      "id": "service:agent_keys",
+      "label": "agent_keys"
+    },
+    {
+      "id": "service:runtime_connection_keys",
+      "label": "runtime_connection_keys"
+    },
+    {
+      "id": "service:oauth_connections",
+      "label": "oauth_connections"
+    },
+    {
+      "id": "service:company_sign_ins",
+      "label": "company_sign_ins"
+    },
+    {
+      "id": "service:directories",
+      "label": "directories"
+    },
+    {
+      "id": "service:orgs",
+      "label": "orgs"
+    },
+    {
+      "id": "service:exports",
+      "label": "exports"
+    },
+    {
+      "id": "service:mcp_addresses",
+      "label": "mcp_addresses"
+    },
+    {
+      "id": "service:audit_entries",
+      "label": "audit_entries"
+    },
+    {
+      "id": "service:events",
+      "label": "events"
+    },
+    {
+      "id": "service:search",
+      "label": "search"
+    },
+    {
+      "id": "service:files",
+      "label": "files"
+    },
+    {
+      "id": "service:pictures",
+      "label": "pictures"
+    },
+    {
+      "id": "service:logos",
+      "label": "logos"
+    },
+    {
+      "id": "service:subscriptions",
+      "label": "subscriptions"
+    },
+    {
+      "id": "service:flags",
+      "label": "flags"
+    },
+    {
+      "id": "service:analytics",
+      "label": "analytics"
+    },
+    {
+      "id": "service:app_settings",
+      "label": "app_settings"
+    },
+    {
+      "id": "service:announcements",
+      "label": "announcements"
+    },
+    {
+      "id": "service:kept_answers",
+      "label": "kept_answers"
+    },
+    {
+      "id": "service:limits",
+      "label": "limits"
+    },
+    {
+      "id": "service:health",
+      "label": "health"
+    },
+    {
+      "id": "service:jobs",
+      "label": "jobs"
+    },
+    {
+      "id": "service:encryption",
+      "label": "encryption"
+    },
+    {
+      "id": "service:accounts",
+      "label": "accounts"
+    },
+    {
+      "id": "service:github",
+      "label": "github"
+    },
+    {
+      "id": "service:sessions",
+      "label": "sessions"
+    },
+    {
+      "id": "service:dispatches",
+      "label": "dispatches"
+    }
+  ],
+  "notes": [
+    "Services and tables are declared at service level. A uses link does not specify read, write or delete access per operation.",
+    "No page-to-API bindings are exported. No domain events are declared yet; live-stream topics are not domain events.",
+    "Ports, jobs, capabilities and privileges remain in the full contract reference; this graph shows API, tools, services and tables.",
+    "Generated-export freshness against Rust declarations is not verified. Exact input snapshots are available in the API sources."
+  ]
+}

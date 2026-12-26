@@ -4,13 +4,18 @@ import {
   deleteCycle,
   getActiveCycle,
   getCycle,
+  getDashboard,
   listCycles,
   previewCycleDeletion,
   updateCycle,
 } from './service.contract.js'
 import { apiProcedure, defineServiceApi } from '../../shared/api/contract-base.js'
 import { deleteCycleResultSchema, cycleDeletionPreviewSchema } from './outputs.js'
-import { cycleDetailSchema, cycleWriteResultSchema } from '../../shared/projections.js'
+import {
+  cycleDetailSchema,
+  cycleWriteResultSchema,
+  dashboardSchema,
+} from '../../shared/projections.js'
 import { pageSchema } from '../../shared/schemas.js'
 import { cycleSchema } from './records.js'
 
@@ -88,7 +93,7 @@ export const cyclesContract = {
       .route({
         summary: 'Preview cycle deletion impact',
         description:
-          'Compute complete deletion impact and return a trusted application approval URL. A preview does not authorize deletion. Fail closed when impact cannot be established.',
+          'Return the complete deletion impact and an impact token. Read-only; fails closed when complete impact cannot be established.',
       })
       .meta({
         access: 'entitled-write',
@@ -103,7 +108,7 @@ export const cyclesContract = {
       .route({
         summary: 'Delete cycle',
         description:
-          'Permanently delete the cycle and its dependants only after checking actor-bound application approval, preview expiry and unchanged impact in the transaction. A preview ID alone is not approval.',
+          'Permanently delete the cycle and its dependants after the person confirms the previewed impact. The impact is recomputed in the transaction; a changed impact is refused.',
       })
       .meta({
         access: 'entitled-write',
@@ -111,5 +116,23 @@ export const cyclesContract = {
       })
       .input(inputs.deleteCycleInput)
       .output(deleteCycleResultSchema),
+  ),
+}
+
+export const dashboardContract = {
+  get: defineServiceApi(
+    getDashboard,
+    apiProcedure
+      .route({
+        summary: 'Read the home dashboard',
+        description:
+          'One snapshot of the active cycle, its position, the progress boundary, objectives and results. Resolves the active cycle with lazy expiry, so it may archive an expired cycle; cycle is null when none is active.',
+      })
+      .meta({
+        access: 'retained-read',
+        implementation: 'contract-only',
+      })
+      .input(inputs.getDashboardInput)
+      .output(dashboardSchema),
   ),
 }

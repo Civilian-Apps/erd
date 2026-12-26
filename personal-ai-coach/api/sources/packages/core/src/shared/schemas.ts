@@ -18,6 +18,14 @@ export const idSchema = z
   )
 
 /** One IANA time-zone rule for every surface: sign-up, Settings and the chat profile tool. */
+/** Server-signed fingerprint of actor, target and deletion impact. Nothing is stored. */
+export const impactTokenSchema = z
+  .string()
+  .min(1)
+  .describe(
+    'Impact token returned by the preview of this target. Commit is refused when the impact has changed since.',
+  )
+
 export const ianaTimezoneSchema = z.string().refine((value) => {
   try {
     new Intl.DateTimeFormat('en', { timeZone: value })

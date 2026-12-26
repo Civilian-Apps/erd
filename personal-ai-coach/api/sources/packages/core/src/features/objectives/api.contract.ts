@@ -3,7 +3,6 @@ import {
   createObjective,
   deleteObjective,
   getObjective,
-  listObjectives,
   previewObjectiveDeletion,
   updateObjective,
 } from './service.contract.js'
@@ -20,7 +19,7 @@ export const objectivesContract = {
       .route({
         summary: 'Preview objective deletion impact',
         description:
-          'Return complete server impact and a trusted application approval URL. Missing impact or approval blocks deletion; preview possession is not consent.',
+          'Return the complete deletion impact and an impact token. Read-only; fails closed when complete impact cannot be established.',
       })
       .meta({
         access: 'entitled-write',
@@ -40,17 +39,6 @@ export const objectivesContract = {
       })
       .input(inputs.orpcCreateObjectiveInput)
       .output(objectiveWriteResultSchema),
-  ),
-  list: defineServiceApi(
-    listObjectives,
-    apiProcedure
-      .route({ summary: 'List objectives' })
-      .meta({
-        access: 'retained-read',
-        implementation: 'contract-only',
-      })
-      .input(inputs.listObjectivesInput)
-      .output(pageSchema(objectiveSchema)),
   ),
   get: defineServiceApi(
     getObjective,
@@ -80,7 +68,7 @@ export const objectivesContract = {
       .route({
         summary: 'Delete objective',
         description:
-          'Permanently delete an owned objective. Requires an actor/target/impact/expiry-bound server preview and genuine application approval, checked and consumed atomically with deletion. Fail closed on incomplete or changed impact.',
+          'Permanently delete an owned objective after the person confirms the previewed impact. The impact is recomputed in the transaction; a changed impact is refused.',
       })
       .meta({
         access: 'entitled-write',

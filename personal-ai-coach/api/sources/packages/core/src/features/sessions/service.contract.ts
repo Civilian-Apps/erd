@@ -4,7 +4,7 @@ import {
   sessionListServiceSchema,
   storedSessionSchema,
   loadBriefingResultSchema,
-  closeSessionResultSchema,
+  summarizeSessionResultSchema,
 } from './outputs.js'
 import { sessionDetailSchema } from '../../shared/projections.js'
 import { defineService } from '../../shared/services/definition.js'
@@ -27,6 +27,8 @@ export const loadBriefing = defineService(inputs.loadBriefingInput, loadBriefing
     results: 'read',
     actions: 'read',
     notes: 'read',
+    result_logs: 'read',
+    habit_logs: 'read',
   },
   retry: 'Inspect state after uncertain outcomes; never infer rollback from a response failure.',
   source: 'packages/core/src/features/sessions/service.contract.ts#loadBriefing',
@@ -78,29 +80,33 @@ export const getSession = defineService(inputs.getSessionInput, sessionDetailSch
   ],
 })
 
-export const closeSession = defineService(inputs.closeSessionInput, closeSessionResultSchema, {
-  emits: [
-    {
-      event: sessionSummaryWritten,
-      when: 'On the first successful close with summary; not replay or forced stale close.',
-    },
-  ],
-  access: 'entitled-write',
-  effect: 'write',
-  tables: { sessions: 'write' },
-  retry: 'Return the originally saved closure on retry; never overwrite its summary.',
-  source: 'packages/core/src/features/sessions/service.contract.ts#closeSession',
-  requirement: 'docs/feature-specs/F7-sessions.md',
-  errors: [
-    'UNAUTHORIZED',
-    'BAD_REQUEST',
-    'FORBIDDEN',
-    'NOT_FOUND',
-    'CONFLICT',
-    'NOT_IMPLEMENTED',
-    'INTERNAL_SERVER_ERROR',
-  ],
-})
+export const summarizeSession = defineService(
+  inputs.summarizeSessionInput,
+  summarizeSessionResultSchema,
+  {
+    emits: [
+      {
+        event: sessionSummaryWritten,
+        when: 'On the first successful close with summary; not replay or forced stale close.',
+      },
+    ],
+    access: 'entitled-write',
+    effect: 'write',
+    tables: { sessions: 'write' },
+    retry: 'Return the originally saved closure on retry; never overwrite its summary.',
+    source: 'packages/core/src/features/sessions/service.contract.ts#summarizeSession',
+    requirement: 'docs/feature-specs/F7-sessions.md',
+    errors: [
+      'UNAUTHORIZED',
+      'BAD_REQUEST',
+      'FORBIDDEN',
+      'NOT_FOUND',
+      'CONFLICT',
+      'NOT_IMPLEMENTED',
+      'INTERNAL_SERVER_ERROR',
+    ],
+  },
+)
 
 export const readStoredSession = defineService(inputs.readStoredSessionInput, storedSessionSchema, {
   access: 'retained-read',

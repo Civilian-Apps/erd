@@ -11,7 +11,7 @@ import { z } from 'zod'
 
 export interface ApiMeta {
   service?: ServiceDefinition
-  access: 'retained-read' | 'entitled-write' | 'account-management' | 'session-start'
+  access: 'retained-read' | 'entitled-write' | 'account-management'
   implementation: 'contract-only' | 'implemented'
 }
 

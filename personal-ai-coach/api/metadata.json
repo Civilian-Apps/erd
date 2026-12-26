@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-26T10:00:56.251Z",
+  "generated_at": "2026-12-26T11:13:29.466Z",
   "base_revision": "64cf5db44df56222fa568de1ded5e7218e3dc2d0",
-  "includes_working_tree_edits": false,
-  "contract_sha256": "72ab967244045ac6559f5d1ac109f2797c596902c4505f382c749e362ac4a7c3",
-  "openapi_sha256": "46cf1d8e1b26323ae7d082069201c582135355078b08ce6d0c988ae6c510ee4f",
-  "services_sha256": "cc451e77dcb9d81ced0e5e88b90269330fe67f95862d79b6b1c501d81a45ffc8",
-  "services": 56,
-  "operations": 55,
+  "includes_working_tree_edits": true,
+  "contract_sha256": "8e77872de55037c17c9d3940ac5b9ebe0db0e39a48448763f46271102fa55ed5",
+  "openapi_sha256": "22fdac7901f584f5b16adb922df95270128ed159d8dc6ca78c8750d28412e6a3",
+  "services_sha256": "ad6eb26a13187ff7a80dead75d2787f8b70ae1c05a404d52bde8738626c594e3",
+  "services": 57,
+  "operations": 51,
   "files": [
     {
       "path": "docs/ONTOLOGY.md",
-      "sha256": "70d81c5350a8fba7c9d30d71b0ab70af79bfff652ad6c60423b4834db7ad61a9"
+      "sha256": "b7d0904e84112a8681210bf11ffb83846ce5287814feea0f2edeb38e52cdebcc"
     },
     {
       "path": "packages/core/src/contracts/api.ts",
-      "sha256": "7cdb5d40f078c3d16060274f801b46014735b71a819582be3ffbeee4b8b8e231"
+      "sha256": "507b0169accb5c253119f0593dbb6673fd16985ba4cf6366e4d3f91770364290"
     },
     {
       "path": "packages/core/src/contracts/application.ts",
-      "sha256": "d24e6b9e9df012cdb4d3f18af418a56ed420ad5fd3cb97cb87e60bdd0e42f0ee"
+      "sha256": "a6a5c25a4cbb8661a4737f07e38cd74db8d784f125e163164e8d388d673fc731"
     },
     {
       "path": "packages/core/src/contracts/pages.ts",
-      "sha256": "c0b10683c403ea110a017589f25a55c43c3830d170b66ce37dfde842902191ce"
+      "sha256": "b3f3a35c0e1339a3eb764dfc78cd473015c4a5c843a213d386c31892fe5db626"
     },
     {
       "path": "packages/core/src/contracts/schema.ts",
@@ -30,15 +30,15 @@
     },
     {
       "path": "packages/core/src/contracts/tools.ts",
-      "sha256": "f172a46304516462ffdf558694253abd7b65ca41f4f9c93caa7f61142a174b84"
+      "sha256": "94e5db0a6456361cf46d96708c275d054f6fb965daa3c249be5fd67761d5fe89"
     },
     {
       "path": "packages/core/src/contracts/widgets.ts",
-      "sha256": "d0074524071d355f70109063e2c0659680f89db697b063df645254b3135adf5a"
+      "sha256": "0b7d57243bfa985c55b186e3966183ff1fd768ab5ec86d5884ee67aecdc013b4"
     },
     {
       "path": "packages/core/src/features/actions/api.contract.ts",
-      "sha256": "5033bae3a7a30bb6514f6aede9780ea57f1b0f2c6e1556025486923707cdb9b3"
+      "sha256": "daaabccd0734c588bf30bbfdfc82b8d3372a437baa0a60600f1210b684774ffa"
     },
     {
       "path": "packages/core/src/features/actions/events.ts",
@@ -46,11 +46,11 @@
     },
     {
       "path": "packages/core/src/features/actions/inputs.ts",
-      "sha256": "3003ad316854970faf71451b504b72db4b17bab090457495cff88da25c0dc5df"
+      "sha256": "8cc7f3fc6aba077db40980c83415526be2ee749d8e1d5dd61d0026825fcbd671"
     },
     {
       "path": "packages/core/src/features/actions/mcp.contract.ts",
-      "sha256": "0b4d4ae8affb2df72f4ed239f25e49231843051bd96ff8e6a2d7dccdcad68d91"
+      "sha256": "a116cfdb498217a6bd39e0c884edd48ad47df8237023b44262dbbad6b8aa5fa5"
     },
     {
       "path": "packages/core/src/features/actions/outputs.ts",
@@ -62,11 +62,11 @@
     },
     {
       "path": "packages/core/src/features/actions/service.contract.ts",
-      "sha256": "05038000c4b7b763b3faba8841f6fcb4cb81979c8f3bfab5e8c2d2b558525cb7"
+      "sha256": "6b34f12480176955fa7588cf328273c6a713bdd368701366a71f742d9c101021"
     },
     {
       "path": "packages/core/src/features/cycles/api.contract.ts",
-      "sha256": "a3fe6fe27d36bfc0097f1ef9f6a16d2fd2ea8dffb65272642797f7fc2317f3ce"
+      "sha256": "be3d00a36dc7993d905d98bce1b336ad1d9b9b80d838c3928a44081248d3df18"
     },
     {
       "path": "packages/core/src/features/cycles/events.ts",
@@ -74,15 +74,15 @@
     },
     {
       "path": "packages/core/src/features/cycles/inputs.ts",
-      "sha256": "d1d61bb6c7f600f19ab0eb174956e43f4355fa98fd72831ef5d9828413daa3df"
+      "sha256": "5ee234289b28314d719490eb103e20b0c08a7aad976f316528bcc2e75a8b4147"
     },
     {
       "path": "packages/core/src/features/cycles/mcp.contract.ts",
-      "sha256": "d099d7b65781828d44af0fc0cb4b4a6200565d0dc93e05cc676c82b283f1ad0e"
+      "sha256": "a0083a3c7e6cf64ea76651848b996b9eda8db62759bfe3605aaa28be584b047f"
     },
     {
       "path": "packages/core/src/features/cycles/outputs.ts",
-      "sha256": "f6fcecf429a22c230317973af34451e7e5ff55c945dc507e2cea29262977f93a"
+      "sha256": "bc5db78ff610de8457034bfa50bdda06b343aac915818a773a9e86e9bdd29dae"
     },
     {
       "path": "packages/core/src/features/cycles/records.ts",
@@ -90,7 +90,7 @@
     },
     {
       "path": "packages/core/src/features/cycles/service.contract.ts",
-      "sha256": "923b03a2a9aef4ac7a16ac0ff6d04a2e2ab0527619a62e30ff7977712b551ada"
+      "sha256": "96dc0f7745f9e904c7bc90a7fbd2d643af2a961877fc0970aa1608c47a9954d8"
     },
     {
       "path": "packages/core/src/features/example/api.contract.ts",
@@ -106,7 +106,7 @@
     },
     {
       "path": "packages/core/src/features/example/mcp.contract.ts",
-      "sha256": "c0254feaca07b7bac93070847f7c7f9befd9e4846a4bed1ae2911b91d911f3f6"
+      "sha256": "3d7e5237cd072d481a8cca78555cefe7bae9bcb84533ac0afaf5627aa1ce72d6"
     },
     {
       "path": "packages/core/src/features/identity-billing/api.contract.ts",
@@ -138,7 +138,7 @@
     },
     {
       "path": "packages/core/src/features/notes/api.contract.ts",
-      "sha256": "a02aaa2633c16d57ea7bd81c8cd6c78569a78ac25f55032a49e524396d1418c5"
+      "sha256": "3ae2aaef599fd2bbe7f6d6c77f616683de8bc38787129520a3e93908706f7fb7"
     },
     {
       "path": "packages/core/src/features/notes/events.ts",
@@ -146,11 +146,11 @@
     },
     {
       "path": "packages/core/src/features/notes/inputs.ts",
-      "sha256": "adf644bd8d3a3b09e920c79452126cad1472c1b30d1210729b9b1ec9619214db"
+      "sha256": "67d39bd2da4d7cbb23389d60fc9dce78579eb7a6b87c68dada10103d64ad5532"
     },
     {
       "path": "packages/core/src/features/notes/mcp.contract.ts",
-      "sha256": "145b7f2832aa3bf797602e58fedc97673156f010d5cafcde179e870cd3e08c37"
+      "sha256": "d2aa0663386a9fdefca682c403b279eaaa138b33480605fafe4fe955a68bd0ed"
     },
     {
       "path": "packages/core/src/features/notes/outputs.ts",
@@ -162,11 +162,11 @@
     },
     {
       "path": "packages/core/src/features/notes/service.contract.ts",
-      "sha256": "0d39839fe42fa71c20b4fc17e65e6bc0753914ec5fbd7dda34144e1be3ea9b04"
+      "sha256": "bc43d8d9d0d17050397049d635b637db754c7f4055eb7afb76aae8b9806a63f0"
     },
     {
       "path": "packages/core/src/features/objectives/api.contract.ts",
-      "sha256": "db4ea6e5fdfbc7c3887a68fbe486cfbbc175726b027f497a59eee7819d6afeec"
+      "sha256": "51e7c7d7b0a5208bd379f674eb1dc604ccd2bac2dadbd9fccebe9ce027cabc9a"
     },
     {
       "path": "packages/core/src/features/objectives/events.ts",
@@ -174,11 +174,11 @@
     },
     {
       "path": "packages/core/src/features/objectives/inputs.ts",
-      "sha256": "39905f8bb440a44349c541b890ca9cf5e71a3c04a6156906df630c52396ef51c"
+      "sha256": "ddb7a8f718fd408980cd228112fe830a1ec645e65449b8dc369549d768091416"
     },
     {
       "path": "packages/core/src/features/objectives/mcp.contract.ts",
-      "sha256": "3496a6bfca0d355eded1bc75f254f1c67e19eb8b1cdc6f6d0af70a65e62496a6"
+      "sha256": "cfb9733d9b9b94445ab86decee9559a184ccc3a979a05c1f049060b4f4e0f612"
     },
     {
       "path": "packages/core/src/features/objectives/outputs.ts",
@@ -190,15 +190,15 @@
     },
     {
       "path": "packages/core/src/features/objectives/service.contract.ts",
-      "sha256": "aa35dce787a20dda4a59679d47748eebb1021fbd36b5ac96c520efcbe7217836"
-    },
-    {
-      "path": "packages/core/src/features/record-query/api.contract.ts",
-      "sha256": "1033e77ad0ec2e12d1676941cbe08764306d6d0190b906e81b2a06843a3b783b"
+      "sha256": "47503b27cbda69ba49ae4a896ebeeb0c8d2b4870147dc75a0d0bd14ea69b11b4"
     },
     {
       "path": "packages/core/src/features/record-query/inputs.ts",
       "sha256": "52d3ee1abd10144ecf38812be7ecfc5cdfe48202a6e97eeba7deaf18a995dbb6"
+    },
+    {
+      "path": "packages/core/src/features/record-query/mcp.contract.ts",
+      "sha256": "d39931e8340d6fac26327b8d09ef88cf8ae8159794112b8c075e52196827d180"
     },
     {
       "path": "packages/core/src/features/record-query/service.contract.ts",
@@ -206,7 +206,7 @@
     },
     {
       "path": "packages/core/src/features/results/api.contract.ts",
-      "sha256": "1fd7c0f6038babd14d6c137ae2c15f5ba068d4aac485e3ee62c87c36ead4546a"
+      "sha256": "04505353ba053d340cc231499d240ff86fb6b2abe21af90543d5e4c9c1268081"
     },
     {
       "path": "packages/core/src/features/results/events.ts",
@@ -214,11 +214,11 @@
     },
     {
       "path": "packages/core/src/features/results/inputs.ts",
-      "sha256": "2ff8ba4d4e3cc28a8c5df8608342af2a1e9b4695f09495a38d8e4972a2539ce8"
+      "sha256": "bd051ac77890cb80d6ce7b2aa3c2d2973e932636754328acb9b02659cd2f22d5"
     },
     {
       "path": "packages/core/src/features/results/mcp.contract.ts",
-      "sha256": "62f43af5c7fcd9b85f22cee550634117adca11f69d26061a386c790b03adc100"
+      "sha256": "446844e1d124d52b2d1d3d0e5ccace52ebd7f62d0ad9e591d991d1c9c60e79d4"
     },
     {
       "path": "packages/core/src/features/results/outputs.ts",
@@ -230,11 +230,11 @@
     },
     {
       "path": "packages/core/src/features/results/service.contract.ts",
-      "sha256": "48823083b65a3b5f206a6800328fac7447217dd307fe64703e3c7aba28dd555d"
+      "sha256": "00d744381bca6674f242afdca62ffba9be3a5162efc3a3ec9ed8c184a0c9a151"
     },
     {
       "path": "packages/core/src/features/sessions/api.contract.ts",
-      "sha256": "4d863657bcc2fb4201ed3b83cf70671c51d587f5009944ae43b3552ea08191ca"
+      "sha256": "4eee3a18618a56eaa33c9256445697b1f6bc99bde520c6ec093ccd042166ed03"
     },
     {
       "path": "packages/core/src/features/sessions/events.ts",
@@ -242,15 +242,15 @@
     },
     {
       "path": "packages/core/src/features/sessions/inputs.ts",
-      "sha256": "0b3f4907ac28d97b95f65716fe20e8e5f77df42f0b136df2008506fd05194ebc"
+      "sha256": "5b01fd7b8050cfea050790f5298f6055e3a2da4b8414449d4a6410b4bca9cf0d"
     },
     {
       "path": "packages/core/src/features/sessions/mcp.contract.ts",
-      "sha256": "94c9b5b43f34ca77dde08127cb39cc9c1b5425e2ed7515d9283d46e96bc65150"
+      "sha256": "263ed70a05014a8cf3cd3cfc830b969ef95e5f6b626cf05ea4f595fe64fe02a6"
     },
     {
       "path": "packages/core/src/features/sessions/outputs.ts",
-      "sha256": "011b79eeb2fc92a98326954e048d84d4b1125f4db081cd2d0b30f0ecd0008901"
+      "sha256": "82b5e71ebf4722876692cb7056c0f5ebb880e74643d0e74e21783d6dd36a5793"
     },
     {
       "path": "packages/core/src/features/sessions/records.ts",
@@ -258,11 +258,11 @@
     },
     {
       "path": "packages/core/src/features/sessions/service.contract.ts",
-      "sha256": "38ab35ccc575b81a91dcf7082f710b7121677e9f950aeec98ed122648fac422a"
+      "sha256": "de29784bdeade6ebdbae39616e34a45509b5adb59c0640c207c7f62d9de029aa"
     },
     {
       "path": "packages/core/src/shared/api/contract-base.ts",
-      "sha256": "b3bc5fc8100609aa43df9424875220d9a843abbe619d02258fe1f487e5ed778e"
+      "sha256": "9906b998334b44997f4adb96e1444e7e651c86a85ede815b2ae8426acb0ce153"
     },
     {
       "path": "packages/core/src/shared/events/definition.ts",
@@ -282,11 +282,15 @@
     },
     {
       "path": "packages/core/src/shared/mcp/schemas.ts",
-      "sha256": "190693376aa5c6206d61339d877570c87fb4edf2978b60bf3d6c656db646ea69"
+      "sha256": "c3109bc5b9d9acd8b305e03e1884ba3957152fb7268e65457c811cee721c5664"
     },
     {
       "path": "packages/core/src/shared/mcp/types.ts",
-      "sha256": "b2cf2d2ac756d327cb16be772e12e93ccf9e4906b8256119d3f48c8d9d2f1097"
+      "sha256": "a685ea1a9e71a2ee76c3e5e9d4ec5018b605b14856e00e092f9e9904cc0a83db"
+    },
+    {
+      "path": "packages/core/src/shared/mcp/widget.contract.ts",
+      "sha256": "6ce965d474b1abe5389c2a057f4f795860f30b0673510100914238c2ca52c719"
     },
     {
       "path": "packages/core/src/shared/projections.ts",
@@ -294,7 +298,7 @@
     },
     {
       "path": "packages/core/src/shared/schemas.ts",
-      "sha256": "e952375c8db3d034994e9f3d4ec742a03a0840ec5583750006971cba1714b83f"
+      "sha256": "468c8b64e2e38eac0cfa7c1d17c833567d8ae1a6c02da5cf6c5d67f35215be95"
     },
     {
       "path": "packages/core/src/shared/scopes.ts",
@@ -302,7 +306,7 @@
     },
     {
       "path": "packages/core/src/shared/services/definition.ts",
-      "sha256": "8327b1623037b075c7e9f4e708858d8bc0e7f439114fc91eea1cac58831823d5"
+      "sha256": "60c047cbca5228e32ff86c0519d5bf1eba59db8f29a70e9e610e78da34073259"
     }
   ]
 }

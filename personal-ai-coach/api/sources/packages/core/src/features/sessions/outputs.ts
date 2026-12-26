@@ -60,7 +60,7 @@ export const sessionDocumentSchema = z.strictObject({
   text: z.string().nullable(),
 })
 
-export const closeSessionResultSchema = z.strictObject({
+export const summarizeSessionResultSchema = z.strictObject({
   session: sessionSchema,
   boundary_moved_to: timestampSchema,
 })

@@ -13,6 +13,8 @@ export interface ToolDefinition<I extends ZodType = ZodType, O extends ZodType =
   }
   readonly collection: string
   readonly name: string
+  /** Who may call the tool, published as `_meta.ui.visibility`; omitted means model and app. */
+  readonly visibility?: readonly ('model' | 'app')[]
   readonly title?: string
   readonly description: string
   readonly scope: ProductScope

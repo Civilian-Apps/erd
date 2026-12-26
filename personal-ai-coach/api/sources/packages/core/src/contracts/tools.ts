@@ -28,9 +28,11 @@ import { userReadTool, userUpdateTool } from '../features/identity-billing/mcp.c
 import {
   sessionReadTool,
   sessionStartTool,
-  sessionCloseTool,
+  sessionSummarizeTool,
 } from '../features/sessions/mcp.contract.js'
+import { recordQueryTool } from '../features/record-query/mcp.contract.js'
 import { progressRecordTool } from '../shared/mcp/progress.contract.js'
+import { widgetDataTool } from '../shared/mcp/widget.contract.js'
 import {
   listExamplesDefinition,
   createExampleDefinition,
@@ -77,7 +79,19 @@ export const collections = {
     title: 'Sessions',
     description: 'Saved coaching sessions, opening and explicit closure.',
     kind: 'product',
-    tools: [sessionReadTool, sessionStartTool, sessionCloseTool],
+    tools: [sessionReadTool, sessionStartTool, sessionSummarizeTool],
+  },
+  record: {
+    title: 'Record',
+    description: 'One read across the whole coaching record, current and dated.',
+    kind: 'product',
+    tools: [recordQueryTool],
+  },
+  widget: {
+    title: 'Widget data',
+    description: 'Card-only reads that load each widget after it renders; hidden from the model.',
+    kind: 'product',
+    tools: [widgetDataTool],
   },
   progress: {
     title: 'Progress',
@@ -104,7 +118,7 @@ export const promptContracts = [
     title: 'Coaching session',
     description:
       'Open a flexible coaching session: adapt to goal setup, check-in, review or open coaching within one session.',
-    requiredTools: ['session_start', 'session_close'],
+    requiredTools: ['session_start', 'session_summarize'],
   },
 ] as const satisfies readonly (Omit<PromptDefinition, 'requiredTools'> & {
   requiredTools: readonly ToolName[]

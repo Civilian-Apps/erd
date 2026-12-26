@@ -42,8 +42,9 @@ export interface ServicePolicy {
   readonly access: ServiceAccess
   readonly effect: ServiceEffect
   /**
-   * Database tables whose rows this operation returns or changes, by physical table name, with
-   * the strongest access (`write` may also read). Include side tables such as `idempotency_keys`.
+   * Database tables whose rows this operation reads or changes, by physical table name, with
+   * the strongest access (`write` may also read). Include side tables such as `idempotency_keys`
+   * and tables read only to compute derived figures of a returned record.
    * Leave out tables removed only by a foreign-key cascade and `product_events` (see `emits`).
    * Names are plain strings so declarations stay free of database imports; a contract test
    * checks them against the schema. `{}` means the operation touches no table.

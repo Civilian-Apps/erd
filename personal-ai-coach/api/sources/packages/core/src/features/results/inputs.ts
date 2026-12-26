@@ -3,9 +3,10 @@ import { z } from 'zod'
 import { cadenceSchema, metricTypeSchema, resultStatusSchema } from './records.js'
 import {
   dateSchema,
+  idempotencyKeySchema,
   idInputSchema,
   idSchema,
-  idempotencyKeySchema,
+  impactTokenSchema,
   pageInputSchema,
 } from '../../shared/schemas.js'
 import {
@@ -85,9 +86,7 @@ export const getResultInput = idInputSchema
 export const previewResultDeletionInput = idInputSchema
 
 export const deleteResultInput = idInputSchema.extend({
-  preview_id: idSchema.describe(
-    'Server impact preview ID; trusted application approval must already exist.',
-  ),
+  impact_token: impactTokenSchema,
 })
 
 export const createResultLogInput = z

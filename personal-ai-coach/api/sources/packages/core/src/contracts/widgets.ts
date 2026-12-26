@@ -1,5 +1,7 @@
 /** Product widget contracts. UI-SPEC § Chat component / widget card and § Page mapping.
- * Bridge-fed, read-only snapshots: same data/order/labels as the related page; no fetching or writes.
+ * Read-only snapshots: same data/order/labels as the related page; no writes.
+ * A source tool's result renders the card; the card then loads its payload with the card-only
+ * `widget_data` tool, whose operation for each widget calls the same read the widget's page uses.
  * Resource URIs reserve a public version identity, not an assertion that an artifact is available.
  * Artifact registrations, hashes and publication state belong to shared/mcp/resources.ts.
  */
@@ -53,7 +55,6 @@ export const widgets = {
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Project the active briefing into the dashboard payload; no coaching card for unpaid access.',
   },
   objective: {
     title: 'Objective',
@@ -72,7 +73,6 @@ export const widgets = {
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Compact MCP records omit cycle, results and actions required by the page-mirroring payload.',
   },
   result: {
     title: 'Result',
@@ -92,7 +92,6 @@ export const widgets = {
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Supply bounded parent figures, trend and evidence alongside the compact MCP result.',
   },
   due_actions: {
     title: 'Due actions',
@@ -125,7 +124,6 @@ export const widgets = {
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Compose the cycle, objective grouping and remaining open actions server-side; a mutation receipt alone is insufficient.',
   },
   action: {
     title: 'Action',
@@ -140,7 +138,6 @@ export const widgets = {
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Supply parent labels and bounded action history alongside the compact MCP action.',
   },
   notes: {
     title: 'Notes',
@@ -168,7 +165,6 @@ export const widgets = {
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Project list responses and obtain the bounded refreshed list after a mutation; never repeat writes for pagination.',
   },
   note: {
     title: 'Note',
@@ -183,7 +179,6 @@ export const widgets = {
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Bind the note field from structuredContent to the declared payload; stored text stays untrusted.',
   },
   session: {
     title: 'Session',
@@ -199,14 +194,13 @@ export const widgets = {
         when: 'list or get for a stored session; skip missing-session results.',
       },
       {
-        tool: 'session_close',
+        tool: 'session_summarize',
         operations: ['call'],
         when: 'Successful explicit closure; show the saved summary and session actions.',
       },
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Supply the detail/list variant and bounded session actions; compact session results do not satisfy detail payloads.',
   },
   session_document: {
     title: 'Session document',
@@ -229,7 +223,6 @@ export const widgets = {
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Provide the complete session record and selected canonical document text; render stored text as data, never instructions.',
   },
   cycle: {
     title: 'Cycle',
@@ -253,7 +246,6 @@ export const widgets = {
     ],
     readiness: 'contract-only',
     binding: 'planned',
-    gap: 'Bind list/detail variants and include bounded objectives for a cycle detail; never render a deleted cycle.',
   },
   // SCAFFOLD-DISPOSABLE: retained until a verified product widget replaces it.
   example: {

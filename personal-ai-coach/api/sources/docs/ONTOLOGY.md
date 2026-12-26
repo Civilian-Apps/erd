@@ -1,6 +1,6 @@
 # Personal AI Coach — Ontology (POC)
 
-**Scope:** 10 entities · **v4.12** (2026-09-26: accepted 22-tool catalogue and lean domain definition boundary). The selected tool declarations and eval mappings are materialized; product execution remains pending. Entity fields are unchanged by this amendment.
+**Scope:** 10 entities · **v4.13** (2026-10-04: 23-tool catalogue with `record_query` and `session_summarize`). The selected tool declarations and eval mappings are materialized; product execution remains pending. Entity fields are unchanged by this amendment.
 
 > **The canonical data model.** Every entity, attribute, action, tool, enum, derived value, and
 > delete-semantic is defined **here, once**; `packages/core/src/contracts/schema.ts` is materialised from this
@@ -37,19 +37,19 @@ module computes them; the web app, the widgets, `loadBriefing`, entity readers, 
 inside a session document read from it, so no two surfaces can disagree about a number. **Statuses
 are set** — by the coach from judgement, overridable by the person — and never inferred from the
 arithmetic: 100% never sets `completed`, and `off_track` never changes a number. **Deletion is
-permanent and cascading** — no `deleted_at`, no recovery; deletion must satisfy its approval contract,
+permanent and cascading** — no `deleted_at`, no recovery; deletion needs the person's confirmation of a previewed impact,
 and archive is a cycle's normal end-of-life. A POC compromises on scope, never on safety: validity
 is enforced by the database, evidence tables are insert-only, and every enum is a database enum.
 
-The selected public catalogue contains 22 tools grouped by domain (§ MCP tools). Collections
-organize definitions; each tool has exclusive operations. `session_start` calls the existing
-`loadBriefing` service and returns typed `access_state`; `session_close` calls `closeSession` to
+The selected public catalogue contains 23 tools grouped by domain (§ MCP tools). Collections
+organize definitions; each tool has exclusive operations. `session_start` calls the
+`loadBriefing` service and returns typed `access_state`; `session_summarize` calls `summarizeSession` to
 persist the headline, summary and type. `progress_record` owns evidence/outcomes; readers own
 retrieval. Writes return the contracted bounded result, with supported reader continuations.
 Identity comes from the authorized token, never a caller-supplied `user_id`. Cycle creation requires
 original-outcome replay; other MCP writes retain their declared retry policy. Destructive annotations
-are honest and a host warning is not consent. Cycle deletion requires complete server impact and
-trusted application approval. The catalogue and eval specifications are materialized; service implementation remains separate.
+are honest and a host warning is not consent. Every deletion requires complete server impact and
+the person's confirmation. The catalogue and eval specifications are materialized; service implementation remains separate.
 
 ## Document map (read top-down)
 
@@ -64,13 +64,12 @@ trusted application approval. The catalogue and eval specifications are material
 ---
 
 > **API vocabulary:** grouped oRPC calls use resource-scoped names (`objectives.create`,
-> `sessions.start`, `record.query`). Standalone action/service names below retain their domain
+> `sessions.list`, `dashboard.get`). Standalone action/service names below retain their domain
 > vocabulary; the complete API inventory is Technical Design’s API contract table and
 > `packages/core/src/contracts/api.ts`.
 
-> **Service vocabulary:** `loadBriefing`, `closeSession` and `updateUser` below remain application
-> operations. Their selected public MCP names are `session_start`, `session_close` and `user_update`.
-> Source contracts using earlier tool names are pending migration, not additional public aliases.
+> **Service vocabulary:** `loadBriefing`, `summarizeSession` and `updateUser` below are application
+> operations. Their public MCP names are `session_start`, `session_summarize` and `user_update`.
 
 ## Principles
 
@@ -103,7 +102,7 @@ person can delete the entity (permanently, cascading — FR-002); history entiti
 | 5   | [ResultLog](#entity-5--resultlog) | Timestamped Result value or reading                       | Result                     | no (history)       | `progress_record` (Result half)                                                    |
 | 6   | [Action](#entity-6--action)       | Short-term commitment with a due date                     | Cycle (Objective optional) | **yes**            | `action_read` · `action_write` · `action_delete` · `progress_record` (status half) |
 | 7   | [ActionLog](#entity-7--actionlog) | Status history behind `Action.status`                     | Action                     | no (history)       | `progress_record` (writes the row)                                                 |
-| 8   | [Session](#entity-8--session)     | Coaching session (briefing, headline, summary attributes) | User                       | no                 | `session_read` · `session_start` · `session_close`                                 |
+| 8   | [Session](#entity-8--session)     | Coaching session (briefing, headline, summary attributes) | User                       | no                 | `session_read` · `session_start` · `session_summarize`                             |
 | 9   | [Note](#entity-9--note)           | Free-form coaching context, standalone                    | User                       | **yes**            | `note_read` · `note_write` · `note_delete`                                         |
 | 10  | [HabitLog](#entity-10--habitlog)  | A day a habit happened — state, toggleable                | Result (`habit`)           | no (state)         | `progress_record` (habit shape)                                                    |
 
@@ -170,7 +169,7 @@ contact Stripe. It returns `plan { name, amount_minor, currency, interval: month
 or null, `payment_method { display }` or null, and `retrieved_at`; no subscription returns nulls
 without a provider call, and a provider outage is a retryable `billing_details_unavailable` error
 that never blocks local status, reads or recovery. It never grants entitlement, is never persisted,
-and is not an MCP tool. Every transactional act happens in the Stripe Customer Portal. The progress boundary, once a per-user setting, is now derived from the
+and is not an MCP tool. Every transactional act happens in the Stripe Customer Portal. The progress boundary is derived from the
 sessions record ([§ Derived values › Boundary](#boundary-and-movement-since-the-last-session)).
 
 ---
@@ -203,8 +202,8 @@ intention is the conversational handle if one is wanted.
 | 4   | `listCycles()`                                                 | Every cycle the person has run, active first and then archived by `start_at` descending, each with its derived achievement and length. Backs the Cycles screen (`/cycles`)                                     | via `cycle_read(list)`                                                |
 | 5   | `updateCycle(id, { status?, intention?, start_at?, end_at? })` | **Archive / re-activate** (`status`) / set intention / adjust dates (recomputes length, time gone, and every boundary-dependent figure)                                                                        | via `cycle_update (field edits) / cycle_lifecycle(archive\|activate)` |
 | 6   | `archiveExpiredCycles()`                                       | System maintenance: mark `active → archived` once `end_at` passes                                                                                                                                              | system                                                                |
-| 7   | `deleteCycle(id, preview_id)`                                  | **Hard delete** — the row and its descendants are removed permanently. Destructive annotation. The mistake-recovery path — archive is the normal end-of-life. Deleting the active cycle leaves no active cycle | via `cycle_delete(commit)`                                            |
-| 8   | `previewCycleDeletion(id)`                                     | Complete server impact and genuine application approval handoff; no domain deletion                                                                                                                            | via `cycle_delete(preview)`                                           |
+| 7   | `deleteCycle(id, impact_token)`                                | **Hard delete** — the row and its descendants are removed permanently. Destructive annotation. The mistake-recovery path — archive is the normal end-of-life. Deleting the active cycle leaves no active cycle | via `cycle_delete(commit)`                                            |
+| 8   | `previewCycleDeletion(id)`                                     | Complete server impact and impact token; read-only, nothing stored                                                                                                                                             | via `cycle_delete(preview)`                                           |
 | 9   | `getStoredActiveCycle()`                                       | Pure owned stored-active summary or null; never runs expiry                                                                                                                                                    | via `cycle_read(get, id=active)`                                      |
 
 ---
@@ -237,7 +236,7 @@ substitute one for the other; a percentage is never coloured by a status.
 | 2   | `getObjective(id)`                                                     | Read with Results + Actions                                                                                                                          | internal                      |
 | 3   | `listObjectives(cycle_id?)`                                            | List objectives for a cycle, in creation order (the order short codes follow)                                                                        | internal                      |
 | 4   | `updateObjective(id, { title?, description?, deadline_at?, status? })` | Edit fields, including `status` (`on_track · off_track · completed`). `deadline_at` sets or replaces; null is rejected — a deadline is never cleared | via `objective_write(update)` |
-| 5   | `deleteObjective(id, preview_id)`                                      | **Hard delete** — permanent, with its results and actions. Destructive annotation. No restore in POC — recovery is Growth                            | via `objective_delete`        |
+| 5   | `deleteObjective(id, impact_token)`                                    | **Hard delete** — permanent, with its results and actions. Destructive annotation. No restore in POC — recovery is Growth                            | via `objective_delete`        |
 
 ---
 
@@ -312,7 +311,7 @@ falls out of `start_value > target_value`.
 | 2   | `getResult(id)`                                                                                                                                | Read with its evidence and derived figures                                                                                     | internal                   |
 | 3   | `listResults(objective_id)`                                                                                                                    | List Results for an objective, in creation order (the order short codes follow)                                                | internal                   |
 | 4   | `updateResult(id, { title?, description?, objective_id?, metric_type?, target_value?, start_value?, unit?, cadence?, per?, since?, status? })` | Adjust the measure, move it to another objective, set `status`; `metric_type` only while no evidence exists                    | via `result_write(update)` |
-| 5   | `deleteResult(id, preview_id)`                                                                                                                 | **Hard delete** — permanent, with its ResultLogs and HabitLogs. Destructive annotation. No restore in POC — recovery is Growth | via `result_delete`        |
+| 5   | `deleteResult(id, impact_token)`                                                                                                               | **Hard delete** — permanent, with its ResultLogs and HabitLogs. Destructive annotation. No restore in POC — recovery is Growth | via `result_delete`        |
 
 ---
 
@@ -392,8 +391,8 @@ Lateness is **derived from `due_at` and the clock, never stored**: an action pas
 _overdue_, which is a property of an open or in-progress action, not a fourth status — so an overdue
 action that gets done is simply `done`, with the whole story readable in its ActionLog. This is what
 keeps the record free of a failure state: the product holds people to commitments through evidence
-and honest comments, never by marking them failed. What "partial" used to express is now either
-`in_progress` or a comment on an unchanged status (Entity 7).
+and honest comments, never by marking them failed. Partial completion is either `in_progress` or a comment on an
+unchanged status (Entity 7).
 
 **`title` is what a list shows; `description` is what the detail adds.** Every
 action list — web Actions, the objective's Actions section, the briefing's action lines, the Due
@@ -413,7 +412,7 @@ card read the same order as the Actions screen, so a card and the screen never d
 | 2   | `getAction(id)`                                                                                | Read                                                                                                                        | internal                   |
 | 3   | `listActions(cycle_id, { objective_id?, status?, due_before? })`                               | Filtered list, in the person's order                                                                                        | internal                   |
 | 4   | `updateAction(id, { title?, description?, due_at?, objective_id?, session_id?, sort_order? })` | Edit intent, links, and order — **never status** (status moves via `progress_record`); `sort_order` is web-only in practice | via `action_write(update)` |
-| 5   | `deleteAction(id, preview_id)`                                                                 | **Hard delete** — permanent, with its ActionLog rows. Destructive annotation. No restore in POC — recovery is Growth        | via `action_delete`        |
+| 5   | `deleteAction(id, impact_token)`                                                               | **Hard delete** — permanent, with its ActionLog rows. Destructive annotation. No restore in POC — recovery is Growth        | via `action_delete`        |
 
 ---
 
@@ -421,14 +420,14 @@ card read the same order as the Actions screen, so a card and the screen never d
 
 _Timestamped status record — the history behind Action.status._
 
-| Attribute     | Type          | Auto? | Description                                                                                                                                      |
-| ------------- | ------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `id`          | uuid          | auto  |                                                                                                                                                  |
-| `action_id`   | FK → Action   | auto  |                                                                                                                                                  |
-| `status`      | enum          | auto  | `open · in_progress · done`                                                                                                                      |
-| `comment`     | text?         | no    | The one mutable field on this table: the person may clear it                                                                                     |
-| `session_id`  | FK → Session? | auto  | Populated from MCP call context when an open session exists; NULL for web-originated changes. Lets `closeSession` read session activity directly |
-| `recorded_at` | timestamp     | auto  |                                                                                                                                                  |
+| Attribute     | Type          | Auto? | Description                                                                                                                                          |
+| ------------- | ------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | uuid          | auto  |                                                                                                                                                      |
+| `action_id`   | FK → Action   | auto  |                                                                                                                                                      |
+| `status`      | enum          | auto  | `open · in_progress · done`                                                                                                                          |
+| `comment`     | text?         | no    | The one mutable field on this table: the person may clear it                                                                                         |
+| `session_id`  | FK → Session? | auto  | Populated from MCP call context when an open session exists; NULL for web-originated changes. Lets `summarizeSession` read session activity directly |
+| `recorded_at` | timestamp     | auto  |                                                                                                                                                      |
 
 | #   | Action                                         | Description                                              | MCP?                          |
 | --- | ---------------------------------------------- | -------------------------------------------------------- | ----------------------------- |
@@ -464,18 +463,18 @@ done → open); the web's "Add comment" writes a comment against the unchanged s
 
 _Briefing, headline, and summary are attributes, not separate entities (permanent design decision)._
 
-| Attribute        | Type             | Auto? | Description                                                                                                                                                                                                                                                              |
-| ---------------- | ---------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `id`             | uuid             | auto  |                                                                                                                                                                                                                                                                          |
-| `user_id`        | FK → User        | auto  |                                                                                                                                                                                                                                                                          |
-| `vendor`         | enum             | auto  | `claude · openai` — the chat application the session ran in, known at `loadBriefing` from the calling surface. Shown as Claude / ChatGPT. Not user-editable                                                                                                              |
-| `source_url`     | string?          | auto  | The deep link back to the conversation, when the host provides one; "Open the conversation" renders only when present. Not user-editable                                                                                                                                 |
-| `type`           | enum?            | auto  | `goal_setup · check_in · review · open_coaching` — **the agent's classification of what the session turned out to be**, written by `closeSession`, never chosen by the person and never known at session start. Null while open. A label on history, not a mode selector |
-| `briefing_notes` | text (markdown)  | auto  | The standardised briefing assembled by `loadBriefing` at session start and persisted as written — a snapshot of retrievals, so a session from an earlier cycle keeps the document it was prepared with                                                                   |
-| `headline`       | text?            | auto  | **One sentence** written by `closeSession`: the session's focus, key insight, and commitments, compressed so headlines read in sequence as the coaching history. The session's one-line representation everywhere — lists, cards, the briefing's session history         |
-| `summary_notes`  | text (markdown)? | auto  | The session narrative written at close — the six-part coaching note below. Its first part is the excerpt Session detail shows                                                                                                                                            |
-| `started_at`     | timestamp        | auto  |                                                                                                                                                                                                                                                                          |
-| `ended_at`       | timestamp?       | auto  | Set by `closeSession`. **The most load-bearing timestamp in the model**: the latest `ended_at` is the progress boundary                                                                                                                                                  |
+| Attribute        | Type             | Auto? | Description                                                                                                                                                                                                                                                                  |
+| ---------------- | ---------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`             | uuid             | auto  |                                                                                                                                                                                                                                                                              |
+| `user_id`        | FK → User        | auto  |                                                                                                                                                                                                                                                                              |
+| `vendor`         | enum             | auto  | `claude · openai` — the chat application the session ran in, known at `loadBriefing` from the calling surface. Shown as Claude / ChatGPT. Not user-editable                                                                                                                  |
+| `source_url`     | string?          | auto  | The deep link back to the conversation, when the host provides one; "Open the conversation" renders only when present. Not user-editable                                                                                                                                     |
+| `type`           | enum?            | auto  | `goal_setup · check_in · review · open_coaching` — **the agent's classification of what the session turned out to be**, written by `summarizeSession`, never chosen by the person and never known at session start. Null while open. A label on history, not a mode selector |
+| `briefing_notes` | text (markdown)  | auto  | The standardised briefing assembled by `loadBriefing` at session start and persisted as written — a snapshot of retrievals, so a session from an earlier cycle keeps the document it was prepared with                                                                       |
+| `headline`       | text?            | auto  | **One sentence** written by `summarizeSession`: the session's focus, key insight, and commitments, compressed so headlines read in sequence as the coaching history. The session's one-line representation everywhere — lists, cards, the briefing's session history         |
+| `summary_notes`  | text (markdown)? | auto  | The session narrative written at close — the six-part coaching note below. Its first part is the excerpt Session detail shows                                                                                                                                                |
+| `started_at`     | timestamp        | auto  |                                                                                                                                                                                                                                                                              |
+| `ended_at`       | timestamp?       | auto  | Set by `summarizeSession`. **The most load-bearing timestamp in the model**: the latest `ended_at` is the progress boundary                                                                                                                                                  |
 
 Actions created in a session are found through `Action.session_id`; actions reviewed in one
 through `ActionLog.session_id`. Neither needs a column here.
@@ -509,7 +508,7 @@ the enablement instruction if unpaid (`loadBriefing`).
 
 ### Content contract — the summary
 
-`closeSession` persists `summary_notes` in six parts, aligned with ICF coaching-note practice. The
+`summarizeSession` persists `summary_notes` in six parts, aligned with ICF coaching-note practice. The
 computed session facts (type, vendor, duration, actions created and reviewed) lead; the parts
 follow in order: **I. Session focus and key topics** (client-presented material included) ·
 **II. Client insights and challenges** (client-generated insight quoted verbatim) · **III. Action
@@ -519,13 +518,13 @@ follow-up** (opens with a progress-versus-goals read, reviews prior commitments,
 next-session preparation) · **VI. Additional notes and observations** (patterns). Every figure
 inside it is derived, never authored. The `headline` compresses I–III into one sentence.
 
-| #   | Action                                          | Description                                                               | MCP?                                |
-| --- | ----------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------- |
-| 1   | `createSession(user_id, vendor, source_url?)`   | Start a session; `type`, `headline`, `summary_notes` are null until close | internal (called by `loadBriefing`) |
-| 2   | `getSession(id)`                                | Read                                                                      | internal                            |
-| 3   | `getLastSession(user_id)`                       | Most recent                                                               | internal                            |
-| 4   | `endSession(id, type, headline, summary_notes)` | Set the close attributes + `ended_at`                                     | internal (called by `closeSession`) |
-| 5   | `listSessions(user_id, since?)`                 | History, newest first                                                     | internal                            |
+| #   | Action                                          | Description                                                               | MCP?                                    |
+| --- | ----------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------- |
+| 1   | `createSession(user_id, vendor, source_url?)`   | Start a session; `type`, `headline`, `summary_notes` are null until close | internal (called by `loadBriefing`)     |
+| 2   | `getSession(id)`                                | Read                                                                      | internal                                |
+| 3   | `getLastSession(user_id)`                       | Most recent                                                               | internal                                |
+| 4   | `endSession(id, type, headline, summary_notes)` | Set the close attributes + `ended_at`                                     | internal (called by `summarizeSession`) |
+| 5   | `listSessions(user_id, since?)`                 | History, newest first                                                     | internal                                |
 
 ---
 
@@ -542,13 +541,13 @@ Notes have no type and no target in the POC. Relevance comes from _when_ a note 
 read alongside the result logs, action outcomes, and session that fall in the same window, and
 the web groups it as "Since last session" or "Earlier" against the boundary.
 
-| #   | Action                       | Description                                                                                                         | MCP?                     |
-| --- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 1   | `addNote(text)`              | Capture free text; rejected when `text` is blank                                                                    | via `note_write(create)` |
-| 2   | `updateNote(id, { text })`   | Revise the text; blanking a saved note is rejected rather than wiping it                                            | via `note_write(update)` |
-| 3   | `getNote(id)`                | Read                                                                                                                | internal                 |
-| 4   | `listNotes(since?)`          | Reverse-chronological timeline                                                                                      | internal                 |
-| 5   | `deleteNote(id, preview_id)` | **Hard delete** — permanent. Destructive annotation. Ships on both surfaces. No restore in POC — recovery is Growth | via `note_delete`        |
+| #   | Action                         | Description                                                                                                         | MCP?                     |
+| --- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| 1   | `addNote(text)`                | Capture free text; rejected when `text` is blank                                                                    | via `note_write(create)` |
+| 2   | `updateNote(id, { text })`     | Revise the text; blanking a saved note is rejected rather than wiping it                                            | via `note_write(update)` |
+| 3   | `getNote(id)`                  | Read                                                                                                                | internal                 |
+| 4   | `listNotes(since?)`            | Reverse-chronological timeline                                                                                      | internal                 |
+| 5   | `deleteNote(id, impact_token)` | **Hard delete** — permanent. Destructive annotation. Ships on both surfaces. No restore in POC — recovery is Growth | via `note_delete`        |
 
 ---
 
@@ -677,7 +676,7 @@ All from the figures above.
 
 ## MCP tools
 
-**Selected target: 22 tools in eight authored collections (Solo, 2026-09-26).** Collection and
+**Target: 23 tools in nine authored collections.** Collection and
 inventory ownership is [Architecture — MCP contract boundary](./ARCHITECTURE-DOC.md#mcp-contract-boundary).
 Definitions are declarations under `packages/core/src/features/`; runtime availability is
 separate from contract existence. The complete declaration catalogue and operation eval mappings are materialized; shared-service
@@ -691,20 +690,22 @@ implementation and live evaluation remain pending. See [contract handoff](../pac
 | Actions — `tools/actions.ts`       | `action_read`, `action_write`, `action_delete`                  | list/get and action history reads; create/update intent and links; permanent deletion |
 | Notes — `tools/notes.ts`           | `note_read`, `note_write`, `note_delete`                        | list/get; create/update; permanent deletion                                           |
 | User — `tools/users.ts`            | `user_read`, `user_update`                                      | read permitted coaching profile; update editable profile fields                       |
-| Sessions — `tools/sessions.ts`     | `session_read`, `session_start`, `session_close`                | list/get; open/resume with briefing; explicitly end and persist summary               |
-| Progress — `tools/progress.ts`     | `progress_record`                                               | record result evidence/habit logs and action outcomes; no generic record reads        |
+| Sessions — `tools/sessions.ts`     | `session_read`, `session_start`, `session_summarize`            | list/get; open/resume with briefing; explicitly end and persist summary               |
+| Progress — `tools/progress.ts`     | `progress_record`                                               | record result evidence/habit logs and action outcomes; no record reads                |
+| Record — `features/record-query`   | `record_query`                                                  | one read across entities: current context and optional dated history                  |
+
+One further tool, `widget_data`, is card-only: hidden from the model, it loads each widget's page data
+after the card renders (ARCHITECTURE-DOC § Widget Data Flow).
 
 Read tools require `coach:read`; writes, including `session_start`, require `coach:write`.
 Annotations cover every arm's actual effects. Action field edits exclude status and order:
 `progress_record` owns outcomes; ordering remains web-only. Evidence-row deletion remains web-only.
-No generic public `queryRecord`, `manage*`, `loadBriefing`, `closeSession`, `recordProgress` or
-`updateUser` alias is part of the target surface. Internal service and oRPC names remain unchanged.
+Service names (`queryRecord`, `loadBriefing`, `summarizeSession`, `updateUser`) are never public
+tool names.
 
-The operation notes below retain domain requirements while detailed schemas are reconciled to the
-selected catalogue. A `delete` row belongs only to the separate entity delete tool, never its write
-tool. For cycles, server impact preview and trusted application approval are already mandatory.
-Other entity deletion contracts now also require complete server preview and trusted application
-approval before commit. Their service support remains a publication blocker.
+A `delete` row belongs only to the separate entity delete tool, never its write tool. Every entity
+deletion requires complete server preview and the person's confirmation before commit; service
+support is a publication blocker.
 
 ### 1 · `session_start(force_new?: boolean)`
 
@@ -723,7 +724,7 @@ Returns a **typed** `access_state`, never prose the model must interpret:
 when the person declines to resume. Creates the Session row and persists `briefing_notes`; it is a
 write, not a read.
 
-### 2 · `session_close(session_id, type, headline, summary_notes)`
+### 2 · `session_summarize(session_id, type, headline, summary_notes)`
 
 Ends the session and persists three things: **`type`** — the agent's classification of what the
 session turned out to be (`goal_setup` · `check_in` · `review` · `open_coaching`), decided at the
@@ -731,7 +732,7 @@ end from what actually happened and never chosen by the person; the one-sentence
 and the six-part **`summary_notes`** (Entity 8 content contract). Sets `ended_at`, which becomes
 the new progress boundary for every surface.
 
-**This is an irreversible act, named for the act.** A mid-session request to "summarise where I am,"
+**This is an irreversible act: saving the summary ends the session.** There is no summary without ending and no ending tool without a summary. A mid-session request to "summarise where I am,"
 "recap," or "what have we covered" is **not** a trigger — answer those in conversation. Call this only
 when the person explicitly ends the session. Never fabricate a summary for a session that was not
 closed by the person.
@@ -844,26 +845,26 @@ when status changes. Omission preserves and null clears intention. Validate merg
 implicitly archive/activate or run expiry. Requires coach:write, ownership and entitlement.
 The application receipt remains shared; MCP returns only the cycle and changed identifiers.
 
-### 12 · `cycle_delete(operation, id, preview_id?)`
+### 12 · `cycle_delete(operation, id, impact_token?)`
 
-Permanent deletion has its own tool. Preview requires an owned UUID and returns complete server
-impact counts, target, expiry and application approval URL. Commit requires the same UUID and
-preview_id plus genuine user approval recorded server-side through the trusted application.
-A model flag, preview possession or conversational yes is not approval. Bind approval to actor,
-target, impact and expiry; revalidate and consume it with deletion. Incomplete or changed impact
-blocks deletion. Notes and sessions remain; descendant objectives, results, result/habit logs,
+Permanent deletion has its own tool. Preview requires an owned UUID, changes nothing and returns
+complete server impact counts, the target and an impact_token (a server-signed fingerprint of actor,
+target and impact). The agent states the impact and asks the person to confirm; only then does it
+commit with the same UUID and impact_token, and the host also asks the person to confirm the call.
+No model flag is accepted. Commit recomputes the impact in the delete transaction: incomplete impact
+(IMPACT_UNAVAILABLE) or changed impact (IMPACT_CHANGED) blocks deletion. Notes and sessions remain; descendant objectives, results, result/habit logs,
 actions and action logs cascade. Commit returns operation, id and active_remaining, never a subtree.
 No automatic replacement activation. See F2 Cycles § MCP contract for exact schemas and errors.
 
 ### Exclusive read ownership
 
-Solo approved read/update/lifecycle grouping on 2026-09-14. The first materialized set is
-`cycle_read` / `cycle_update` / `cycle_lifecycle`. This supersedes cycle_write without an alias. Their operation sets are disjoint; no legacy
-name or `queryRecord` alias is exposed. Internal services and oRPC procedures may still compose
-records; that does not make them MCP tools. The registry in `contracts/tools.ts` is the only
+Tools are grouped by read, update and lifecycle (`cycle_read` / `cycle_update` /
+`cycle_lifecycle`) with disjoint operation sets. Internal services and oRPC procedures may compose
+records; that does not make them MCP tools. `record_query` is the one cross-entity reader: use
+it for a question that spans entities, and an entity reader for one known entity. The registry in `contracts/tools.ts` is the only
 executable definition inventory, and only implemented entries are published.
 
-| Read capability formerly supplied by queryRecord                               | Exclusive intended owner | Contract state                          |
+| Read capability                                                                | Exclusive intended owner | Contract state                          |
 | ------------------------------------------------------------------------------ | ------------------------ | --------------------------------------- |
 | Cycle index and selected cycle, dates/status/derived figures                   | cycle_read               | Defined, service implementation pending |
 | Permitted profile and user timezone                                            | user_read                | Defined, implementation pending         |
@@ -872,37 +873,34 @@ executable definition inventory, and only implemented entries are published.
 | Actions/current status and action-log evidence windows                         | action_read              | Defined, implementation pending         |
 | Notes and note timeline/window                                                 | note_read                | Defined, implementation pending         |
 | Saved sessions, briefing/summary documents and last-completed-session boundary | session_read             | Defined, implementation pending         |
+| Current context across entities, with optional dated history                   | record_query             | Defined, implementation pending         |
 
 Evidence histories belong to their result/action reader; do not additionally expose another
 reader for the same evidence operation. Date windows, retention, isolation and current-versus-past
-semantics remain requirements for those future contracts. Cross-entity requests compose the
-appropriate readers. A parent-ID filter selects child records; it does not authorize returning
+semantics remain requirements for those future contracts. Cross-entity requests use `record_query`. A parent-ID filter selects child records; it does not authorize returning
 a duplicate parent view or independently pageable collections owned by another reader.
 
-The existing loadBriefing session-start operation may return its prescribed session briefing,
+The loadBriefing session-start operation may return its prescribed session briefing,
 and mutations may return bounded receipts. Neither is a standalone query gateway. Never repeat
 a mutation or open a session to retrieve unavailable context. Cycle deletion obtains complete consequences from its server preview, independently of related
-reader availability; unavailable preview or approval blocks deletion. The reader declarations and operation eval mappings are now defined; bounded service support and
-actual agent evidence remain pending.
+reader availability; an unavailable preview blocks deletion. Reader declarations and operation eval mappings are defined; bounded service support and
+actual agent evidence are pending.
 
 ### Materialized MCP reader and deletion semantics
 
 Readers expose only their entity and owned evidence, with the exact filters/windows documented in
 [the contract handoff](../packages/core/src/contracts/evals/MCP-CONTRACTS.md). Results can list within
-one objective or cycle; attention selectors preserve the existing briefing thresholds. Action
-outstanding selection means open/in_progress, never done. Briefing pages now use executable owning-reader
-continuations in an MCP-specific projection; shared application briefing receipts remain unchanged.
-All permanent entity deletion tools use server preview and genuine application approval before commit.
-This materializes the selected safety pattern without changing cascade meaning or implementing services.
+one objective or cycle; attention selectors use the briefing thresholds. Action
+outstanding selection means open/in_progress, never done. Briefing pages use owning-reader
+continuations in an MCP-specific projection.
+All permanent entity deletion tools use server preview and the person's confirmation before commit.
 
-### Internal record query (not an MCP tool)
+### Record query
 
-The following former generic read specification is retained for internal application composition
-and migration traceability only. It is not a public tool contract; no MCP adapter may wrap it.
-Its old MCP publication instruction is superseded by Exclusive read ownership above. New entity
-contracts inherit relevant data semantics without inheriting the generic return surface.
+The `record_query` tool exposes the `queryRecord` service to the agent unchanged. It has no oRPC
+procedure.
 
-Internal composition reads the coaching record without opening a session. All input
+It reads the coaching record without opening a session. All input
 fields are optional: `queryRecord()` returns current context; `filters` narrow the records;
 `window` adds historical evidence. Continuation cursors page the same request.
 
@@ -952,8 +950,8 @@ missing, stale or outside the returned evidence window. MCP callers use the enti
 **Cross-cutting contracts.** Identity comes from authenticated context, never user_id arguments.
 Cycle creation requires actor-scoped logical keys and original-outcome replay. Other MCP writes
 retain AD-12 MCP dedupe leaves POC scope; wider dedupe remains an MVP question. An annotation is
-not consent: cycle_delete requires genuine application approval of complete server impact, bound
-to actor, target, impact and expiry. Other deletion contracts retain their stated approval rules.
+not consent: every deletion commits only after the person confirms the complete server impact, and
+the server refuses a commit whose impact has changed.
 Returned figures come from the shared derivation module; the agent does not recompute them.
 
 **Log naming convention.** Use `ResultLog`, `HabitLog` and `ActionLog` as domain entities;
@@ -988,24 +986,24 @@ prefixes (`cycle_read`) with explicit membership in plural collections (`cycles`
 change schema/API naming or imply single-row output for a grouped reader. Custom SQL in `drizzle/0006_product_integrity.sql`
 completes grants, trigger invariants and the Action session-reference delete column list.
 
-| Ontology                    | `packages/core/src/contracts/schema.ts`    | `packages/core/src/contracts/tools.ts` / `router.ts`                                        | Status                                              |
-| --------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Entity 1 User               | `user` + derived `subscription` projection | `updateUser`; web-only `createCheckoutSession`, `createBillingPortalSession`, `deleteUser`  | schema ready; surfaces pending                      |
-| Entity 2 Cycle              | `cycles`                                   | `cycle_read`, `cycle_update`, `cycle_lifecycle`                                             | schema ready; tools contract-only                   |
-| Entity 3 Objective          | `objectives`                               | `objective_write`                                                                           | schema ready; surfaces pending                      |
-| Entity 4 Result             | `results` (+ per-type `CHECK`s)            | `result_write`                                                                              | schema ready; surfaces pending                      |
-| Entity 5 ResultLog          | `result_logs` (insert-only)                | `progress_record(result)`; web-only `clearResultLogComment`                                 | schema ready; surfaces pending                      |
-| Entity 6 Action             | `actions`                                  | `action_write`; web-only `sort_order` write                                                 | schema ready; surfaces pending                      |
-| Entity 7 ActionLog          | `action_logs` (insert-only)                | `progress_record(action)`; web-only `clearActionLogComment`                                 | schema ready; surfaces pending                      |
-| Entity 8 Session            | `sessions`                                 | `loadBriefing`, `closeSession`                                                              | schema ready; surfaces pending                      |
-| Entity 9 Note               | `notes`                                    | `note_write`                                                                                | schema ready; surfaces pending                      |
-| Entity 10 HabitLog          | `habit_logs` (unique `result_id, day`)     | `progress_record(result, habit)`                                                            | schema ready; surfaces pending                      |
-| § Tool 12 cycle_delete      | — (no domain entity changes)               | cycleDeleteInput; cycleDeleteTool; previewCycleDeletion/deleteCycle; cycle-delete.json      | contract-only; preview/approval persistence pending |
-| § Tool 11 cycle_update      | — (no new tables)                          | cycleUpdateInput; cycleUpdateTool; updateCycle; cycle-update.json                           | contract-only                                       |
-| § Tool 10 cycle_read        | — (no new tables)                          | cycleReadInput; cycleReadTool; listCycles/getCycle; cycle-read.json                         | contract-only                                       |
-| § Exclusive read ownership  | — (no new tables)                          | Future entity readers replace public queryRecord; internal RecordQuery composition retained | pending                                             |
-| § Derived values            | — (no columns)                             | one derivation module, imported by every procedure and tool                                 | pending                                             |
-| § Briefing content contract | —                                          | `loadBriefing` assembler                                                                    | pending                                             |
+| Ontology                    | `packages/core/src/contracts/schema.ts`    | `packages/core/src/contracts/tools.ts` / `router.ts`                                       | Status                                            |
+| --------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| Entity 1 User               | `user` + derived `subscription` projection | `updateUser`; web-only `createCheckoutSession`, `createBillingPortalSession`, `deleteUser` | schema ready; surfaces pending                    |
+| Entity 2 Cycle              | `cycles`                                   | `cycle_read`, `cycle_update`, `cycle_lifecycle`                                            | schema ready; tools contract-only                 |
+| Entity 3 Objective          | `objectives`                               | `objective_write`                                                                          | schema ready; surfaces pending                    |
+| Entity 4 Result             | `results` (+ per-type `CHECK`s)            | `result_write`                                                                             | schema ready; surfaces pending                    |
+| Entity 5 ResultLog          | `result_logs` (insert-only)                | `progress_record(result)`; web-only `clearResultLogComment`                                | schema ready; surfaces pending                    |
+| Entity 6 Action             | `actions`                                  | `action_write`; web-only `sort_order` write                                                | schema ready; surfaces pending                    |
+| Entity 7 ActionLog          | `action_logs` (insert-only)                | `progress_record(action)`; web-only `clearActionLogComment`                                | schema ready; surfaces pending                    |
+| Entity 8 Session            | `sessions`                                 | `loadBriefing`, `summarizeSession`                                                         | schema ready; surfaces pending                    |
+| Entity 9 Note               | `notes`                                    | `note_write`                                                                               | schema ready; surfaces pending                    |
+| Entity 10 HabitLog          | `habit_logs` (unique `result_id, day`)     | `progress_record(result, habit)`                                                           | schema ready; surfaces pending                    |
+| § Tool 12 cycle_delete      | — (no domain entity changes)               | cycleDeleteInput; cycleDeleteTool; previewCycleDeletion/deleteCycle; cycle-delete.json     | contract-only; transactional impact check pending |
+| § Tool 11 cycle_update      | — (no new tables)                          | cycleUpdateInput; cycleUpdateTool; updateCycle; cycle-update.json                          | contract-only                                     |
+| § Tool 10 cycle_read        | — (no new tables)                          | cycleReadInput; cycleReadTool; listCycles/getCycle; cycle-read.json                        | contract-only                                     |
+| § Exclusive read ownership  | — (no new tables)                          | Entity readers own single-entity reads; recordQueryTool owns the cross-entity read         | contract-only                                     |
+| § Derived values            | — (no columns)                             | one derivation module, imported by every procedure and tool                                | pending                                           |
+| § Briefing content contract | —                                          | `loadBriefing` assembler                                                                   | pending                                           |
 
 ## Deferred to MVP / Growth
 
@@ -1033,8 +1031,8 @@ feature `service.contract.ts` files own schemas and obligations. API/MCP consume
 explicit and the service review is generated from those declarations.
 
 Objective, Result, Action and Note deletion each has a `preview<Entity>Deletion(id)` service before
-`delete<Entity>(id, preview_id)`. Both surfaces use complete server impact and trusted application
-approval, revalidated atomically at commit. Preview possession is not consent. Result/action history
+`delete<Entity>(id, impact_token)`. Both surfaces use complete server impact and the person's
+confirmation; commit recomputes the impact atomically. Preview possession is not consent. Result/action history
 services return bounded evidence and resolved windows. Stored-session lookup accepts a UUID or
 `last_completed` without lifecycle effects. A habit day and its optional comment form one atomic
 operation. Habit-log listing returns `{ items, next_cursor }`, not an unbounded array.
